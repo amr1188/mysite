@@ -171,37 +171,30 @@ export const translations = {
     projects: {
       index: '05',
       label: 'الأعمال',
-      title: 'مشاريع أكاديمية وشخصية',
+      title: 'أبرز المشاريع',
       lead:
-        'لا أضع مشاريع لم أنفّذها. ما يلي عمل حقيقي، معظمه بدأ كمتطلب دراسي ثم تطوّر.',
+        'مشاريع حقيقية قمت ببنائها وتشغيلها، تركز على حل مشكلات فعلية وهندسة برمجيات وبنية تحتية متينة.',
       note: 'أرفع التجارب الجديدة على GitHub أولًا بأول.',
       noteLink: 'زيارة الملف الشخصي',
-      noteHref: 'https://github.com/amramr12819-ux',
+      noteHref: 'https://github.com/amr1188',
       items: [
+        {
+          year: '2026',
+          kind: 'مشروع تخرج / Full-Stack',
+          title: 'Epi-Signal',
+          description:
+            'منصة متكاملة (Full-Stack) لمراقبة الأوبئة تستقبل بيانات تفشّي الأمراض من منظمة الصحة العالمية (WHO) وقواعد بيانات Kaggle و Johns Hopkins، وتطبّق نموذجاً وبائياً لحساب مؤشرات الخطورة (CFR، و R₀، وسرعة الانتشار)، وتعرض لوحة تحكم حية تتضمن خريطة مخاطر عالمية، تحليلات متقدمة، سجل حالات التفشّي، تحليلاً لكل مرض، وتوقعات للحالات لمدة 30 يوماً.',
+          tags: ['Python', 'FastAPI', 'SQLAlchemy', 'Pandas', 'JavaScript', 'HTML/CSS'],
+          href: 'https://github.com/amr1188/epi-signal-epidemic-surveillance',
+        },
         {
           year: '2026',
           kind: 'شخصي',
           title: 'هذا الموقع',
           description:
-            'بورتفوليو ثنائي اللغة، مبني بلا أطر عمل وبلا مكتبات أنيميشن. وضعان فاتح وداكن، وصفحة واحدة خفيفة.',
-          tags: ['HTML', 'CSS', 'JavaScript'],
+            'بورتفوليو شخصي ثنائي اللغة مبني بـ React مع تأثيرات 3D Scrolling، ووضعان فاتح وداكن، مع أتمتة مستمرة للتحديثات.',
+          tags: ['React', '3D Scroll', 'CSS', 'GitHub'],
           href: 'https://github.com/amr1188/mysite',
-        },
-        {
-          year: '2023',
-          kind: 'أكاديمي',
-          title: 'نظام إدارة الصيدلية',
-          description:
-            'تطبيق لإدارة المخزون الصيدلاني، تتبع الأدوية، وإصدار الفواتير. الواجهة تضع البحث والإضافة في المقدمة.',
-          tags: ['Python', 'JavaScript', 'CSS'],
-        },
-        {
-          year: '2022',
-          kind: 'أكاديمي',
-          title: 'نظام إدارة المكتبة',
-          description:
-            'نظام لتتبع الكتب والإعارة وتسجيل بيانات الأعضاء، مع تركيز على جداول واضحة وسهولة البحث.',
-          tags: ['HTML', 'CSS', 'JavaScript'],
         },
       ],
     },
@@ -426,37 +419,30 @@ export const translations = {
     projects: {
       index: '05',
       label: 'Work',
-      title: 'Academic and personal projects',
+      title: 'Selected Projects',
       lead:
-        "I don't list work I haven't done. What follows is real, mostly started as coursework and then improved.",
+        'Real projects I have built and run, focused on solving concrete problems with solid software and infrastructure engineering.',
       note: 'I publish new experiments on GitHub as I go.',
       noteLink: 'Visit my profile',
-      noteHref: 'https://github.com/amramr12819-ux',
+      noteHref: 'https://github.com/amr1188',
       items: [
+        {
+          year: '2026',
+          kind: 'Graduation project / Full-Stack',
+          title: 'Epi-Signal',
+          description:
+            'Epi-Signal is a full-stack epidemic surveillance platform that ingests disease-outbreak data from the WHO and public Kaggle/Johns Hopkins datasets, applies an epidemiological model (CFR, R₀, growth velocity), and presents a live dashboard with a global risk map, analytics, outbreak registry, per-disease analysis, and 30-day case projections.',
+          tags: ['Python', 'FastAPI', 'SQLAlchemy', 'Pandas', 'JavaScript', 'HTML/CSS'],
+          href: 'https://github.com/amr1188/epi-signal-epidemic-surveillance',
+        },
         {
           year: '2026',
           kind: 'Personal',
           title: 'This website',
           description:
-            'A bilingual portfolio built without frameworks or animation libraries. Light and dark themes, and a single lightweight page.',
-          tags: ['HTML', 'CSS', 'JavaScript'],
+            'A bilingual personal portfolio built with React, 3D scrolling effects, light and dark themes, and a continuous deployment pipeline for updates.',
+          tags: ['React', '3D Scroll', 'CSS', 'GitHub'],
           href: 'https://github.com/amr1188/mysite',
-        },
-        {
-          year: '2023',
-          kind: 'Academic',
-          title: 'Pharmacy management system',
-          description:
-            'An application for pharmacy inventory, medication tracking and invoicing. The interface puts search and entry first.',
-          tags: ['Python', 'JavaScript', 'CSS'],
-        },
-        {
-          year: '2022',
-          kind: 'Academic',
-          title: 'Library management system',
-          description:
-            'A system for tracking books, loans and members, with a focus on clear tables and easy search.',
-          tags: ['HTML', 'CSS', 'JavaScript'],
         },
       ],
     },
