@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { MoonIcon, SunIcon } from './Icons';
 
-const NAV_IDS = ['about', 'skills', 'services', 'projects', 'contact'];
+const NAV_IDS = ['about', 'skills', 'timeline', 'services', 'projects', 'contact'];
 
 export default function Navbar() {
   const { t, theme, toggleLang, toggleTheme } = useApp();

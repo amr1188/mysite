@@ -115,24 +115,28 @@ export const translations = {
       title: 'الخط الزمني',
       items: [
         {
-          year: '2021 –',
-          title: 'بكالوريوس تطبيقات الحاسوب',
-          description: 'كلية St. Philomena\'s، ميسور، الهند. تطوير الويب وتصميم واجهات المستخدم.',
+          year: '2026',
+          title: 'التخصص في AWS و DevOps والشهادات المعتمدة',
+          description:
+            'إتمام دورات متقدمة وتطبيق عملي في الحوسبة السحابية والأتمتة، والحصول على شهادتي AWS Certified Solutions Architect – Associate و AWS Certified DevOps Engineer – Professional (DOP-C02).',
         },
         {
-          year: '2023',
-          title: 'نظام إدارة الصيدلية',
-          description: 'مشروع أكاديمي لإدارة المخزون وتتبع الأدوية وإصدار الفواتير.',
+          year: '2026',
+          title: 'مشروع التخرج: منصة Epi-Signal',
+          description:
+            'تطوير منصة متكاملة لمراقبة الأوبئة وتحليل البيانات الصحية العالمية وبناء نماذج التنبؤ باستخدام Python و FastAPI و Pandas.',
         },
         {
-          year: '2022',
-          title: 'نظام إدارة المكتبة',
-          description: 'مشروع أكاديمي لتتبع الكتب والإعارة وتسجيل بيانات الأعضاء.',
+          year: '2021 – 2026',
+          title: 'بكالوريوس تطبيقات الحاسوب (BCA)',
+          description:
+            'إتمام درجة البكالوريوس في تطبيقات الحاسوب (هندسة البرمجيات، قواعد البيانات، الشبكات، الأمن السيبراني، والذكاء الاصطناعي).',
         },
         {
           year: '2020',
-          title: 'بداية التعلّم',
-          description: 'دورات على الإنترنت ومشاريع شخصية صغيرة في تطوير الويب.',
+          title: 'بداية الرحلة التقنية',
+          description:
+            'بداية تعلّم أساسيات البرمجة وتطوير الويب وبناء الأساس البرمجي عبر دورات ومشاريع عملية.',
         },
       ],
     },
@@ -366,24 +370,28 @@ export const translations = {
       title: 'Timeline',
       items: [
         {
-          year: '2021 –',
-          title: 'Bachelor of Computer Applications',
-          description: "St. Philomena's College, Mysore, India. Web development and interface design.",
+          year: '2026',
+          title: 'Specialising in AWS, DevOps and certifications',
+          description:
+            'Completed advanced courses and hands-on work in cloud computing and automation, and earned AWS Certified Solutions Architect – Associate and AWS Certified DevOps Engineer – Professional (DOP-C02).',
         },
         {
-          year: '2023',
-          title: 'Pharmacy management system',
-          description: 'Academic project for inventory management, medication tracking and invoicing.',
+          year: '2026',
+          title: 'Graduation project: Epi-Signal',
+          description:
+            'Built a full-stack epidemic surveillance platform for global health data analysis and forecasting models using Python, FastAPI and Pandas.',
         },
         {
-          year: '2022',
-          title: 'Library management system',
-          description: 'Academic project for tracking books, loans and member records.',
+          year: '2021 – 2026',
+          title: 'Bachelor of Computer Applications (BCA)',
+          description:
+            'Completed a BCA covering software engineering, databases, networking, cybersecurity and artificial intelligence.',
         },
         {
           year: '2020',
-          title: 'Starting out',
-          description: 'Online courses and small personal web projects.',
+          title: 'Starting the technical journey',
+          description:
+            'Began learning programming fundamentals and web development through courses and practical projects.',
         },
       ],
     },
