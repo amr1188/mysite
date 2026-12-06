@@ -31,24 +31,28 @@ export default function ScrollSection({ id, className = '', children, ariaLabell
   const animated = !reduceMotion && isDesktop;
 
   return (
-    <motion.section
+    <section
       ref={ref}
       id={id}
       className={['section', className].filter(Boolean).join(' ')}
       aria-labelledby={ariaLabelledby}
-      style={
-        animated
-          ? {
-              rotateX,
-              y,
-              opacity,
-              transformPerspective: 1200,
-              transformOrigin: 'top center',
-            }
-          : undefined
-      }
     >
-      {children}
-    </motion.section>
+      <motion.div
+        className="scroll-scene"
+        style={
+          animated
+            ? {
+                rotateX,
+                y,
+                opacity,
+                transformPerspective: 1400,
+                transformOrigin: 'top center',
+              }
+            : undefined
+        }
+      >
+        {children}
+      </motion.div>
+    </section>
   );
 }

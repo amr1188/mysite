@@ -1,6 +1,9 @@
 import { useApp } from '../context/AppContext';
 import ScrollSection from './ScrollSection';
 import SectionHead from './SectionHead';
+import { CloudIcon, CodeIcon, ContainerIcon, TerminalIcon } from './Icons';
+
+const GROUP_ICONS = [CloudIcon, ContainerIcon, TerminalIcon, CodeIcon];
 
 export default function Skills() {
   const { t } = useApp();
@@ -17,16 +20,22 @@ export default function Skills() {
         />
 
         <div className="skill-groups">
-          {t.skills.groups.map((group) => (
-            <div className="skill-group" key={group.title}>
-              <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {t.skills.groups.map((group, index) => {
+            const Icon = GROUP_ICONS[index] || CodeIcon;
+            return (
+              <div className="skill-group" key={group.title}>
+                <h3>
+                  <span className="skill-icon" aria-hidden="true"><Icon /></span>
+                  {group.title}
+                </h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </ScrollSection>

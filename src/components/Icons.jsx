@@ -38,3 +38,37 @@ export function ExternalIcon() {
     </svg>
   );
 }
+
+export function CloudIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.5 9.5 3.5 3.5 0 0 1 17 18H7Z" />
+    </svg>
+  );
+}
+
+export function ContainerIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3 21 7.5v9L12 21l-9-4.5v-9L12 3Z" />
+      <path d="M3 7.5 12 12l9-4.5M12 12v9" />
+    </svg>
+  );
+}
+
+export function TerminalIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="m7 9 3 3-3 3M13 15h4" />
+    </svg>
+  );
+}
+
+export function CodeIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14" />
+    </svg>
+  );
+}

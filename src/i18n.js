@@ -70,20 +70,42 @@ export const translations = {
       lead: '',
       groups: [
         {
-          title: 'الواجهة الأمامية',
-          items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'تصميم متجاوب', 'React (قيد التعلّم)'],
+          title: 'الحوسبة السحابية (AWS)',
+          items: [
+            'EC2 · VPC · S3 · IAM',
+            'RDS · Route 53 · CloudWatch',
+            'Cloud Architecture & Security',
+            'AWS Solutions Architect (Associate)',
+            'AWS DevOps Engineer (Professional)',
+          ],
         },
         {
-          title: 'البرمجة',
-          items: ['Python', 'Java', 'أساسيات OOP'],
+          title: 'الـ DevOps والحاويات',
+          items: [
+            'Docker',
+            'Kubernetes (kubectl · Minikube)',
+            'GitHub Actions (CI/CD Workflows)',
+            'Jenkins',
+            'Ansible',
+          ],
         },
         {
-          title: 'الأدوات',
-          items: ['Git · GitHub', 'VS Code', 'Chrome DevTools', 'أساسيات لينكس'],
+          title: 'الأنظمة والبرمجة',
+          items: [
+            'Linux Administration',
+            'Bash / Shell Scripting',
+            'Python',
+            'SQL (MySQL / SQLAlchemy)',
+          ],
         },
         {
-          title: 'الاهتمامات',
-          items: ['UI / UX', 'إتاحة الويب', 'أساسيات الأمن السيبراني'],
+          title: 'التطوير وأدوات العمل',
+          items: [
+            'Git · GitHub',
+            'React · JavaScript (ES6+)',
+            'FastAPI · Flask',
+            'HTML5 · CSS3',
+          ],
         },
       ],
     },
@@ -299,20 +321,42 @@ export const translations = {
       lead: '',
       groups: [
         {
-          title: 'Front end',
-          items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Responsive layout', 'React (learning)'],
+          title: 'Cloud computing (AWS)',
+          items: [
+            'EC2 · VPC · S3 · IAM',
+            'RDS · Route 53 · CloudWatch',
+            'Cloud Architecture & Security',
+            'AWS Solutions Architect (Associate)',
+            'AWS DevOps Engineer (Professional)',
+          ],
         },
         {
-          title: 'Programming',
-          items: ['Python', 'Java', 'OOP fundamentals'],
+          title: 'DevOps & containers',
+          items: [
+            'Docker',
+            'Kubernetes (kubectl · Minikube)',
+            'GitHub Actions (CI/CD Workflows)',
+            'Jenkins',
+            'Ansible',
+          ],
         },
         {
-          title: 'Tools',
-          items: ['Git · GitHub', 'VS Code', 'Chrome DevTools', 'Linux basics'],
+          title: 'Systems & programming',
+          items: [
+            'Linux Administration',
+            'Bash / Shell Scripting',
+            'Python',
+            'SQL (MySQL / SQLAlchemy)',
+          ],
         },
         {
-          title: 'Interests',
-          items: ['UI / UX', 'Web accessibility', 'Cybersecurity basics'],
+          title: 'Development & tools',
+          items: [
+            'Git · GitHub',
+            'React · JavaScript (ES6+)',
+            'FastAPI · Flask',
+            'HTML5 · CSS3',
+          ],
         },
       ],
     },
