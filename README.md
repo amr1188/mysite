@@ -1,74 +1,117 @@
-# عمرو عبد الله · بورتفوليو
+# عمرو عبد الله · بورتفوليو Cloud & DevOps
 
-موقع شخصي ثنائي اللغة (عربي/إنجليزي) لمطوّر ويب ومصمّم واجهات. مبني بـ HTML وCSS وJavaScript فقط، بلا أطر عمل ولا مكتبات أنيميشن.
+موقع شخصي ثنائي اللغة (عربي/إنجليزي) مبني بـ **React 19 + Vite 8**، مع تأثيرات **3D Scrolling** عبر Framer Motion، ووضعين فاتح وداكن، ونظام تصميم تحريري واحد.
 
 **الرابط المباشر:** https://amr1188.github.io/mysite/
 
 ---
 
+## التقنيات
+
+- **React 19** + **Vite 8**
+- **Framer Motion** لتأثيرات العمق والمنظور والـ parallax
+- **CSS** مخصص بالكامل (بلا Tailwind أو مكتبات UI)
+- خطوط Google: Alexandria · IBM Plex Sans Arabic · IBM Plex Mono
+- i18n منظم في ملف واحد: `src/i18n.js`
+- نشر بدون GitHub Actions: سكربتات PowerShell + فرع `gh-pages`
+
 ## التشغيل المحلي
 
-لا يحتاج المشروع إلى Node أو Python. يوجد سكربت PowerShell يقدّم الملفات عبر HTTP:
+يتطلب **Node.js 20+** وnpm.
+
+```bash
+npm install
+npm run dev
+```
+
+يعمل Vite افتراضيًا على `http://localhost:5173`.
+
+لبناء النسخة الإنتاجية ومعاينتها:
+
+```bash
+npm run build
+npm run preview
+```
+
+أو استخدم سكربت المعاينة المحلي الذي يقدّم `dist/` على المنفذ 8080:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\serve.ps1
+# http://localhost:8080
 ```
 
-ثم افتح <http://localhost:8080>.
-
-خيارات إضافية:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\serve.ps1 -Port 3000 -Open
-```
-
-> يمكن أيضًا فتح `index.html` مباشرة، لكن خادم HTTP أقرب لبيئة النشر الفعلية.
+> على جهاز التطوير الحالي لا يوجد Node على PATH؛ استُخدمت نسخة محمولة في
+> `%LOCALAPPDATA%\nodejs-portable\node-v26.14.0-win-x64`. سكربت `deploy.ps1`
+> يكتشفها تلقائيًا. يمكنك دائمًا تثبيت Node النظامي واستخدام `npm` مباشرة.
 
 ## بنية المشروع
 
 ```text
 .
-├─ index.html            الصفحة الوحيدة (أقسام: الرئيسية، نبذة، الخدمات، الأعمال، تواصل)
-├─ 404.html              صفحة الخطأ التي يخدمها GitHub Pages تلقائيًا
-├─ style.css             نظام تصميم واحد: متغيرات، وضع فاتح/داكن، RTL/LTR، تجاوب
-├─ script.js             اللغة، الثيم، القائمة، تتبع القسم النشط، النموذج
-├─ amr.jpeg              الصورة الشخصية (الصورة الوحيدة في الموقع)
-├─ favicon.svg           أيقونة الموقع
-├─ robots.txt            قواعد الزحف
-├─ sitemap.xml           خريطة الموقع
+├─ index.html                 نقطة دخول Vite
+├─ vite.config.js             إعداد Vite (base: './' ليعمل على GitHub Pages)
+├─ package.json / lock
+├─ src/
+│  ├─ main.jsx                تركيب React
+│  ├─ App.jsx                 ترتيب الأقسام
+│  ├─ i18n.js                 كل النصوص العربية/الإنجليزية + المهارات/الخط الزمني/المشاريع
+│  ├─ data/site.js            البريد، الهاتف، روابط السوشيال والمستودعات
+│  ├─ context/AppContext.jsx  اللغة + الثيم + meta tags
+│  ├─ hooks/
+│  │  ├─ useMediaQuery.js
+│  │  └─ useScrollSpy.js
+│  ├─ components/
+│  │  ├─ Navbar.jsx           الشريط العلوي، القائمة، تتبع القسم، شريط التقدم
+│  │  ├─ Hero.jsx             الهيرو + parallax + شبكة العمق
+│  │  ├─ About.jsx
+│  │  ├─ Skills.jsx
+│  │  ├─ Timeline.jsx
+│  │  ├─ Services.jsx
+│  │  ├─ Projects.jsx
+│  │  ├─ QuoteBand.jsx
+│  │  ├─ Contact.jsx          نموذج mailto مع تحقق inline
+│  │  ├─ Footer.jsx
+│  │  ├─ ScrollSection.jsx    غلاف 3D scroll لكل قسم
+│  │  ├─ SectionHead.jsx
+│  │  ├─ ToTop.jsx
+│  │  └─ Icons.jsx
+│  └─ styles/global.css       نظام التصميم + الوضعان + RTL/LTR + التجاوب
+├─ public/                    amr.jpeg · favicon.svg · 404.html · robots.txt · sitemap.xml
 ├─ scripts/
-│  ├─ serve.ps1          خادم محلي
-│  ├─ check.ps1          فحوصات ثابتة (روابط، مراسي، alt، أقواس CSS، قواعد anti-slop)
-│  └─ deploy.ps1         بناء dist ثم نشرها إلى gh-pages
-├─ .githooks/pre-push    تشغيل الفحوصات قبل كل دفع
-└─ .vscode/              إعداد تشغيل Chrome على localhost:8080
+│  ├─ serve.ps1               تقديم dist على 8080
+│  ├─ check.ps1               فحوصات ما قبل الدفع
+│  └─ deploy.ps1              بناء Vite + نشر gh-pages
+├─ .githooks/pre-push         تشغيل check.ps1 قبل كل دفع
+└─ .vscode/                   تشغيل Chrome على localhost:8080
 ```
 
-## الفحوصات
+## تأثير 3D Scrolling
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\check.ps1
-```
+- كل قسم يلتف داخل `ScrollSection`: `rotateX` لطيف (4.5° → 0)، وارتفاع `translateY`، وتلاشٍ خفيف أثناء الدخول، باستخدام `useScroll` و`useTransform` من Framer Motion.
+- الهيرو فيه **parallax** للصورة الشخصية وشبكة عمق SVG بمنظور `perspective` تتحرك ببطء.
+- شريط تقدم القراءة أعلى الصفحة يعتمد `useScroll` + `useSpring`.
+- التأثيرات **تتوقف تلقائيًا** على الشاشات الصغيرة (≤860px) وعند `prefers-reduced-motion`، حفاظًا على الأداء وقابلية القراءة.
 
-يفشل السكربت عند:
+## المحتوى والترجمة
 
-- غياب ملف أساسي.
-- رابط محلي مكسور أو مرساة `#id` غير موجودة.
-- تكرار `id` أو صورة بلا `alt`.
-- اختلال أقواس CSS.
-- وجود أنماط رفضها المشروع: `backdrop-filter` أو أي `linear-gradient`/`radial-gradient` تزييني.
+كل نص مرئي موجود في `src/i18n.js` تحت `ar` و`en`، بما في ذلك:
 
-التحذيرات (مثل وجود أصول خارجية) لا توقف الدفع.
+- الهيرو والنبذة والمهارات
+- الخط الزمني والخدمات والمشاريع
+- بيانات التواصل والتذييل
+- تسميات الواجهة وحالات النموذج
+
+`AppContext` يحدّث `lang` و`dir` و`document.title` وmeta description وOG عند تبديل اللغة، ويحفظ التفضيل في `localStorage`.
 
 ## CI/CD بدون GitHub Actions
 
-المشروع لا يستخدم GitHub Actions عن قصد. خط النشر كامل ومحلي:
+المشروع لا يستخدم GitHub Actions. الخط كامل ومحلي:
 
-1. **التحقق (CI):** يتم تشغيل `scripts/check.ps1` تلقائيًا في hook `pre-push`، وأيضًا يدويًا عند الطلب.
-2. **البناء (Build):** `scripts/deploy.ps1` ينسخ قائمة ملفات مسموحة إلى `dist/` ويكتب `build-info.txt` يحوي تاريخ البناء وهاش الـ commit.
-3. **النشر (CD):** السكربت ينشئ commit على فرع `gh-pages` ويدفعه إلى `origin`، وGitHub Pages يقدّم الفرع مباشرة.
+1. **فحص (CI):** `.githooks/pre-push` يشغّل `scripts/check.ps1` (ملفات Vite، الاستيرادات المحلية، alt، بنية i18n، أقواس CSS، ومنع أنماط التصميم المرفوضة).
+2. **بناء (Build):** `scripts/deploy.ps1` يشغّل `npm run build` وينتج `dist/`.
+3. **نشر (CD):** ينشئ worktree مؤقتًا على فرع `gh-pages`، ينسخ `dist/`، ويدفع إلى `origin`. GitHub Pages يقدّم الفرع مباشرة.
 
-تفعيل الـ hook مرة واحدة لكل نسخة من المستودع:
+مرة واحدة لكل نسخة من المستودع:
 
 ```powershell
 git config core.hooksPath .githooks
@@ -80,33 +123,38 @@ git config core.hooksPath .githooks
 powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1 -Message "وصف التحديث"
 ```
 
-### تفعيل GitHub Pages (مرة واحدة)
+الناتج المنشور: `https://amr1188.github.io/mysite/`
 
-GitHub → المستودع → **Settings** → **Pages** → **Deploy from a branch** → اختر `gh-pages` والمجلد `/ (root)` → Save.
+## النموذج
 
-لا يحتاج النشر إلى أي secrets أو workflow minutes. إذا تغيّر اسم المستخدم أو المستودع، عدّل `remote` والروابط في `index.html` و`sitemap.xml` و`robots.txt`.
+الموقع ثابت (Static) بلا خادم. نموذج التواصل يتحقق من الحقول محليًا ثم يفتح رسالة بريد جاهزة عبر `mailto` إلى `malnjar128@gmail.com`. لا يُرسل أي شيء إلى خادم ولا يدّعي إرسالًا ناجحًا.
 
-## قرارات التصميم
+## الإتاحة والأداء
 
-الاتجاه: **دفتر عمل تحريري**. ورق دافئ، حبر داكن، لون طيني واحد للتمييز، خطوط hairline فاصلة، أقسام مرقّمة، والصورة الشخصية هي الصورة الوحيدة.
-
-- **الخطوط:** Alexandria للعناوين، IBM Plex Sans Arabic للنص، IBM Plex Mono للتسميات والأرقام. الحروف العربية لا تتلقى tracking سالبًا لأنه يقطع الاتصال بينها.
-- **اللون:** خلفية ورقية `#f6f1e7`، حبر `#1b1815`، لون واحد `#b2451f` للروابط والعلامات. لا gradients ولا ظلال ملوّنة.
-- **الإيقاع:** مقياس طباعي بأربع قفزات واضحة، وتباعد يعتمد على حجم القسم لا على قيمة موحّدة.
-- **الأقسام:** صفوف تحريرية بدل بطاقات متطابقة. الخدمات والأعمال قوائم مرقّمة، لا شبكات ثلاثية.
-- **الصدق:** أُزيلت الإحصاءات المختلقة وآراء العملاء والخطط السعرية والمدونة الفارغة. الأعمال المعروضة أكاديمية وشخصية، ويُذكر ذلك.
-- **النموذج:** يفتح تطبيق البريد عبر `mailto` بدل محاكاة إرسال ناجح إلى خادم غير موجود. لا ادعاء إرسال.
-- **الحركة:** ظهور خفيف للأقسام عند التمرير فقط، وخيار `prefers-reduced-motion` يلغي كل الحركة.
-- **الإتاحة:** skip link، تباين AA، `focus-visible`، تنقّل كامل بلوحة المفاتيح، `aria-current` للقسم النشط، وأخطاء نموذج مرتبطة بالحقول.
+- HTML دلالي، `skip link`، تسميات نموذج حقيقية، وأخطاء مرتبطة بالحقول (`aria-describedby` / `aria-live`).
+- تباين AA في الوضعين الفاتح والداكن.
+- `:focus-visible` واضح لكل عناصر التفاعل.
+- احترام `prefers-reduced-motion`.
+- صور بأبعاد محددة، والصورة الشخصية غير مؤجلة التحميل.
+- تعطيل تأثيرات 3D على الجوال لتقليل تكلفة التحويلات.
 
 ## English summary
 
-A hand-built, bilingual portfolio for Amr Abdullah. No frameworks, no animation libraries, no fake metrics or testimonials. Warm-paper editorial design with a single terracotta accent, light/dark themes, and full RTL/LTR support.
+A bilingual personal portfolio built with React 19, Vite 8 and Framer Motion. It uses a warm-paper editorial design system, a single terracotta accent, light/dark themes, and full RTL/LTR support. Section content unwinds in 3D as it enters the viewport, the portrait parallaxes, and a subtle perspective grid sits behind the hero; all motion is disabled on mobile and for reduced-motion users.
 
-- Local: `powershell -ExecutionPolicy Bypass -File scripts\serve.ps1`
-- Checks: `powershell -ExecutionPolicy Bypass -File scripts\check.ps1`
-- Deploy: `powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1` (pushes `gh-pages`; no GitHub Actions)
-- Contact form: opens the visitor's mail client with a prefilled message; nothing is posted to a server.
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # dist/
+```
+
+Deploy without GitHub Actions:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1
+```
+
+The contact form opens the visitor's mail client; nothing is posted to a server.
 
 ---
 

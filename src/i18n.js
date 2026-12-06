@@ -1,0 +1,460 @@
+/**
+ * All visible copy lives here, in one place per language.
+ * Sections are addressed by the same keys in both languages so the UI can
+ * switch without conditionals. Arrays keep repeated content (skills, timeline,
+ * services, projects) easy to update without touching components.
+ */
+
+export const translations = {
+  ar: {
+    meta: {
+      title: 'عمرو عبد الله · مطوّر ويب ومصمّم واجهات',
+      description:
+        'عمرو عبد الله، مطوّر ويب ومصمّم واجهات من اليمن، يدرس تطبيقات الحاسوب في ميسور بالهند. HTML وCSS وJavaScript، وتعلّم React.',
+      ogLocale: 'ar_AR',
+    },
+    brand: {
+      name: 'عمرو عبد الله',
+      meta: 'WEB / UI',
+    },
+    nav: {
+      about: 'نبذة',
+      skills: 'المهارات',
+      services: 'الخدمات',
+      projects: 'الأعمال',
+      contact: 'تواصل',
+      aria: 'التنقل الرئيسي',
+    },
+    hero: {
+      status: 'متاح للتعاون · ميسور، الهند',
+      titleLine1: 'مطوّر ويب',
+      titleLine2: 'ومصمّم واجهات.',
+      lead:
+        'من اليمن، أدرس تطبيقات الحاسوب (BCA) في ميسور بالهند. أبني واجهات بـ HTML وCSS وJavaScript، وأتعلّم React، وأهتم بأن تكون الصفحة سريعة ومقروءة وسهلة على الجميع.',
+      ctaPrimary: 'تصفّح الأعمال',
+      ctaSecondary: 'أو راسلني مباشرة',
+      socialAria: 'روابط التواصل',
+      portraitAlt: 'صورة عمرو عبد الله',
+      portraitCaption: 'MYSORE, IN · 2026',
+      portraitNote: 'صورة شخصية، لا صورة مخزنة.',
+    },
+    about: {
+      index: '01',
+      label: 'نبذة',
+      title: 'من أنا، وكيف أعمل',
+      lead:
+        'لا أبدأ بالزخرفة. أبدأ بفهم المحتوى، ثم أرتبه، ثم أكتب أقل قدر من الكود الذي يوصله بوضوح.',
+      paragraphs: [
+        'اسمي عمرو عبد الله. مطوّر ويب ومصمّم واجهات من اليمن، وأدرس حاليًا بكالوريوس تطبيقات الحاسوب في كلية St. Philomena\'s في ميسور بالهند.',
+        'بدأت البرمجة في 2020 عبر دورات على الإنترنت ومشاريع صغيرة. من تلك المشاريع نظام لإدارة المكتبات وآخر لإدارة الصيدليات. علّماني أن الواجهة الجيدة تبدأ من ترتيب المعلومات، لا من الزينة.',
+        'أعمل بـ HTML وCSS وJavaScript، وأتعلّم React حاليًا. أهتم أيضًا بأساسيات الأمن السيبراني ولينكس، وأحب أن أفهم كيف تعمل الأشياء من الداخل.',
+        'هذا الموقع نفسه مساحة عمل مفتوحة: أكتبه بيدي وأعدّله باستمرار. إن كان لديك فكرة تريد تنفيذها، اكتب لي.',
+      ],
+      factsAria: 'معلومات سريعة',
+      facts: [
+        { label: 'الموقع', value: 'ميسور، الهند' },
+        { label: 'التعليم', value: 'BCA، كلية St. Philomena\'s' },
+        { label: 'الأساس', value: 'HTML · CSS · JavaScript' },
+        { label: 'أتعلّم الآن', value: 'React' },
+        { label: 'اللغات', value: 'العربية، الإنجليزية' },
+        { label: 'حالة العمل', value: 'متاح لمشاريع صغيرة' },
+      ],
+    },
+    skills: {
+      index: '02',
+      label: 'المهارات',
+      title: 'ما أستخدمه فعلًا',
+      lead: '',
+      groups: [
+        {
+          title: 'الواجهة الأمامية',
+          items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'تصميم متجاوب', 'React (قيد التعلّم)'],
+        },
+        {
+          title: 'البرمجة',
+          items: ['Python', 'Java', 'أساسيات OOP'],
+        },
+        {
+          title: 'الأدوات',
+          items: ['Git · GitHub', 'VS Code', 'Chrome DevTools', 'أساسيات لينكس'],
+        },
+        {
+          title: 'الاهتمامات',
+          items: ['UI / UX', 'إتاحة الويب', 'أساسيات الأمن السيبراني'],
+        },
+      ],
+    },
+    timeline: {
+      index: '03',
+      label: 'المسار',
+      title: 'الخط الزمني',
+      items: [
+        {
+          year: '2021 –',
+          title: 'بكالوريوس تطبيقات الحاسوب',
+          description: 'كلية St. Philomena\'s، ميسور، الهند. تطوير الويب وتصميم واجهات المستخدم.',
+        },
+        {
+          year: '2023',
+          title: 'نظام إدارة الصيدلية',
+          description: 'مشروع أكاديمي لإدارة المخزون وتتبع الأدوية وإصدار الفواتير.',
+        },
+        {
+          year: '2022',
+          title: 'نظام إدارة المكتبة',
+          description: 'مشروع أكاديمي لتتبع الكتب والإعارة وتسجيل بيانات الأعضاء.',
+        },
+        {
+          year: '2020',
+          title: 'بداية التعلّم',
+          description: 'دورات على الإنترنت ومشاريع شخصية صغيرة في تطوير الويب.',
+        },
+      ],
+    },
+    services: {
+      index: '04',
+      label: 'الخدمات',
+      title: 'ما يمكنني إنجازه',
+      lead: 'أربعة أشياء أُتقنها الآن فعلًا، وليس قائمة طويلة من الوعود.',
+      items: [
+        {
+          title: 'تطوير الواجهات',
+          description:
+            'أحوّل التصميم إلى HTML وCSS وJavaScript نظيف، يعمل على الهاتف وسطح المكتب دون مكتبات ثقيلة.',
+        },
+        {
+          title: 'تصميم الواجهات وتجربة المستخدم',
+          description:
+            'أرتّب المحتوى وأبني التسلسل البصري، وأصمّم واجهات تُقرأ بسهولة وتُستخدم دون شرح.',
+        },
+        {
+          title: 'الأداء والإتاحة',
+          description:
+            'تقليل الطلبات الخارجية، ضغط الصور، تباين كافٍ، وتنقّل كامل بلوحة المفاتيح.',
+        },
+        {
+          title: 'صيانة وتحسين',
+          description:
+            'إصلاح أخطاء الصفحات القائمة، تحديث المحتوى، وتحسين تجربة موقع قائم بدل إعادة بنائه من الصفر.',
+        },
+      ],
+    },
+    projects: {
+      index: '05',
+      label: 'الأعمال',
+      title: 'مشاريع أكاديمية وشخصية',
+      lead:
+        'لا أضع مشاريع لم أنفّذها. ما يلي عمل حقيقي، معظمه بدأ كمتطلب دراسي ثم تطوّر.',
+      note: 'أرفع التجارب الجديدة على GitHub أولًا بأول.',
+      noteLink: 'زيارة الملف الشخصي',
+      noteHref: 'https://github.com/amramr12819-ux',
+      items: [
+        {
+          year: '2026',
+          kind: 'شخصي',
+          title: 'هذا الموقع',
+          description:
+            'بورتفوليو ثنائي اللغة، مبني بلا أطر عمل وبلا مكتبات أنيميشن. وضعان فاتح وداكن، وصفحة واحدة خفيفة.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          href: 'https://github.com/amr1188/mysite',
+        },
+        {
+          year: '2023',
+          kind: 'أكاديمي',
+          title: 'نظام إدارة الصيدلية',
+          description:
+            'تطبيق لإدارة المخزون الصيدلاني، تتبع الأدوية، وإصدار الفواتير. الواجهة تضع البحث والإضافة في المقدمة.',
+          tags: ['Python', 'JavaScript', 'CSS'],
+        },
+        {
+          year: '2022',
+          kind: 'أكاديمي',
+          title: 'نظام إدارة المكتبة',
+          description:
+            'نظام لتتبع الكتب والإعارة وتسجيل بيانات الأعضاء، مع تركيز على جداول واضحة وسهولة البحث.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+        },
+      ],
+    },
+    quote: {
+      aria: 'مبدأ العمل',
+      text: 'أبدأ بالقراءة والتنظيم، ثم أكتب أقل قدر من الكود الذي يحل المشكلة.',
+      author: 'عمرو عبد الله',
+      label: '· مبدأ العمل',
+    },
+    contact: {
+      index: '06',
+      label: 'تواصل',
+      title: 'لنتحدث عن الفكرة',
+      lead:
+        'اكتب تفاصيل قصيرة عمّا تريد بناءه، وسأرد خلال يوم أو يومين. البريد والهاتف أسرع من نموذج الموقع.',
+      infoAria: 'بيانات التواصل',
+      emailLabel: 'البريد',
+      phoneLabel: 'الهاتف',
+      locationLabel: 'الموقع',
+      hoursLabel: 'أوقات الرد',
+      location: 'ميسور، الهند',
+      hours: 'الأحد إلى الخميس، 9 ص – 5 م بتوقيت الهند',
+      note: 'النموذج يفتح تطبيق البريد على جهازك؛ لا يُرسل شيئًا إلى خادم.',
+      form: {
+        name: 'الاسم',
+        namePlaceholder: 'اسمك الكامل',
+        email: 'البريد الإلكتروني',
+        emailPlaceholder: 'name@example.com',
+        message: 'الرسالة',
+        messagePlaceholder: 'ما الذي تريد بناءه؟',
+        submit: 'افتح رسالة بريد جاهزة',
+      },
+      status: 'يفتح تطبيق البريد الآن. لم تُرسل الرسالة تلقائيًا.',
+      errors: {
+        required: 'هذا الحقل مطلوب.',
+        email: 'أدخل بريدًا إلكترونيًا صحيحًا، مثل name@example.com.',
+      },
+      subjectPrefix: 'رسالة من الموقع من',
+    },
+    footer: {
+      tagline: 'مطوّر ويب ومصمّم واجهات من اليمن.',
+      navAria: 'روابط التذييل',
+      source: 'الكود المصدري',
+      updated: 'آخر تحديث: ديسمبر 2026',
+    },
+    ui: {
+      skip: 'تجاوز إلى المحتوى',
+      homeAria: 'عمرو عبد الله، الصفحة الرئيسية',
+      langButton: 'EN',
+      langAria: 'التبديل إلى الإنجليزية',
+      themeToDark: 'تفعيل الوضع الداكن',
+      themeToLight: 'تفعيل الوضع الفاتح',
+      menuOpen: 'فتح القائمة',
+      menuClose: 'إغلاق القائمة',
+      top: 'العودة إلى أعلى الصفحة',
+      socialAria: 'روابط التواصل الاجتماعي',
+    },
+  },
+
+  en: {
+    meta: {
+      title: 'Amr Abdullah · Web Developer & Interface Designer',
+      description:
+        'Amr Abdullah, a web developer and interface designer from Yemen, studying Computer Applications in Mysore, India. HTML, CSS, JavaScript, learning React.',
+      ogLocale: 'en_US',
+    },
+    brand: {
+      name: 'Amr Abdullah',
+      meta: 'WEB / UI',
+    },
+    nav: {
+      about: 'About',
+      skills: 'Skills',
+      services: 'Services',
+      projects: 'Work',
+      contact: 'Contact',
+      aria: 'Main navigation',
+    },
+    hero: {
+      status: 'Open to collaborate · Mysore, India',
+      titleLine1: 'Web developer',
+      titleLine2: '& interface designer.',
+      lead:
+        'From Yemen, studying Computer Applications (BCA) in Mysore, India. I build interfaces with HTML, CSS and JavaScript, am learning React, and care that a page stays fast, readable and easy for everyone.',
+      ctaPrimary: 'See the work',
+      ctaSecondary: 'Or email me directly',
+      socialAria: 'Social links',
+      portraitAlt: 'Portrait of Amr Abdullah',
+      portraitCaption: 'MYSORE, IN · 2026',
+      portraitNote: 'A real portrait, not a stock photo.',
+    },
+    about: {
+      index: '01',
+      label: 'About',
+      title: 'Who I am, and how I work',
+      lead:
+        "I don't start with decoration. I start by understanding the content, then order it, then write the least code that delivers it clearly.",
+      paragraphs: [
+        "My name is Amr Abdullah. I am a web developer and interface designer from Yemen, currently studying for a Bachelor of Computer Applications at St. Philomena's College in Mysore, India.",
+        'I started programming in 2020 through online courses and small projects. Those included a library management system and a pharmacy management system. They taught me that a good interface starts with ordering information, not with ornament.',
+        'I work with HTML, CSS and JavaScript, and I am learning React. I am also interested in cybersecurity and Linux fundamentals, and I like understanding how things work underneath.',
+        'This site is an open workbench: I write it by hand and keep editing it. If you have an idea you want built, write to me.',
+      ],
+      factsAria: 'Quick facts',
+      facts: [
+        { label: 'Based in', value: 'Mysore, India' },
+        { label: 'Education', value: "BCA, St. Philomena's College" },
+        { label: 'Core stack', value: 'HTML · CSS · JavaScript' },
+        { label: 'Learning now', value: 'React' },
+        { label: 'Languages', value: 'Arabic, English' },
+        { label: 'Availability', value: 'Open to small projects' },
+      ],
+    },
+    skills: {
+      index: '02',
+      label: 'Skills',
+      title: 'What I actually use',
+      lead: '',
+      groups: [
+        {
+          title: 'Front end',
+          items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Responsive layout', 'React (learning)'],
+        },
+        {
+          title: 'Programming',
+          items: ['Python', 'Java', 'OOP fundamentals'],
+        },
+        {
+          title: 'Tools',
+          items: ['Git · GitHub', 'VS Code', 'Chrome DevTools', 'Linux basics'],
+        },
+        {
+          title: 'Interests',
+          items: ['UI / UX', 'Web accessibility', 'Cybersecurity basics'],
+        },
+      ],
+    },
+    timeline: {
+      index: '03',
+      label: 'Path',
+      title: 'Timeline',
+      items: [
+        {
+          year: '2021 –',
+          title: 'Bachelor of Computer Applications',
+          description: "St. Philomena's College, Mysore, India. Web development and interface design.",
+        },
+        {
+          year: '2023',
+          title: 'Pharmacy management system',
+          description: 'Academic project for inventory management, medication tracking and invoicing.',
+        },
+        {
+          year: '2022',
+          title: 'Library management system',
+          description: 'Academic project for tracking books, loans and member records.',
+        },
+        {
+          year: '2020',
+          title: 'Starting out',
+          description: 'Online courses and small personal web projects.',
+        },
+      ],
+    },
+    services: {
+      index: '04',
+      label: 'Services',
+      title: 'What I can do',
+      lead: 'Four things I can genuinely do today, not a long list of promises.',
+      items: [
+        {
+          title: 'Front-end development',
+          description:
+            'I turn a design into clean HTML, CSS and JavaScript that works on phone and desktop without heavy libraries.',
+        },
+        {
+          title: 'Interface and UX design',
+          description:
+            'I structure content and build visual hierarchy, designing interfaces that read easily and need no explanation.',
+        },
+        {
+          title: 'Performance and accessibility',
+          description:
+            'Fewer external requests, compressed images, sufficient contrast, and full keyboard navigation.',
+        },
+        {
+          title: 'Maintenance and improvement',
+          description:
+            'Fixing issues on existing pages, updating content, and improving a live site instead of rebuilding from scratch.',
+        },
+      ],
+    },
+    projects: {
+      index: '05',
+      label: 'Work',
+      title: 'Academic and personal projects',
+      lead:
+        "I don't list work I haven't done. What follows is real, mostly started as coursework and then improved.",
+      note: 'I publish new experiments on GitHub as I go.',
+      noteLink: 'Visit my profile',
+      noteHref: 'https://github.com/amramr12819-ux',
+      items: [
+        {
+          year: '2026',
+          kind: 'Personal',
+          title: 'This website',
+          description:
+            'A bilingual portfolio built without frameworks or animation libraries. Light and dark themes, and a single lightweight page.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          href: 'https://github.com/amr1188/mysite',
+        },
+        {
+          year: '2023',
+          kind: 'Academic',
+          title: 'Pharmacy management system',
+          description:
+            'An application for pharmacy inventory, medication tracking and invoicing. The interface puts search and entry first.',
+          tags: ['Python', 'JavaScript', 'CSS'],
+        },
+        {
+          year: '2022',
+          kind: 'Academic',
+          title: 'Library management system',
+          description:
+            'A system for tracking books, loans and members, with a focus on clear tables and easy search.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+        },
+      ],
+    },
+    quote: {
+      aria: 'How I work',
+      text: 'I start by reading and ordering, then write the least code that solves the problem.',
+      author: 'Amr Abdullah',
+      label: '· How I work',
+    },
+    contact: {
+      index: '06',
+      label: 'Contact',
+      title: "Let's talk about the idea",
+      lead:
+        "Write a short note about what you want to build, and I'll reply within a day or two. Email and phone are faster than the form.",
+      infoAria: 'Contact details',
+      emailLabel: 'Email',
+      phoneLabel: 'Phone',
+      locationLabel: 'Location',
+      hoursLabel: 'Reply hours',
+      location: 'Mysore, India',
+      hours: 'Sunday to Thursday, 9 am – 5 pm IST',
+      note: 'The form opens your email app; it does not send anything to a server.',
+      form: {
+        name: 'Name',
+        namePlaceholder: 'Your full name',
+        email: 'Email',
+        emailPlaceholder: 'name@example.com',
+        message: 'Message',
+        messagePlaceholder: 'What do you want to build?',
+        submit: 'Open a ready email',
+      },
+      status: 'Opening your email app now. Nothing was sent automatically.',
+      errors: {
+        required: 'This field is required.',
+        email: 'Enter a valid email address, such as name@example.com.',
+      },
+      subjectPrefix: 'Website message from',
+    },
+    footer: {
+      tagline: 'Web developer and interface designer from Yemen.',
+      navAria: 'Footer links',
+      source: 'Source code',
+      updated: 'Last updated: December 2026',
+    },
+    ui: {
+      skip: 'Skip to content',
+      homeAria: 'Amr Abdullah, home',
+      langButton: 'AR',
+      langAria: 'Switch to Arabic',
+      themeToDark: 'Activate dark theme',
+      themeToLight: 'Activate light theme',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      top: 'Back to top',
+      socialAria: 'Social links',
+    },
+  },
+};

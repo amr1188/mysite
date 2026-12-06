@@ -1,0 +1,130 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { useApp } from '../context/AppContext';
+import { useScrollSpy } from '../hooks/useScrollSpy';
+import { MoonIcon, SunIcon } from './Icons';
+
+const NAV_IDS = ['about', 'skills', 'services', 'projects', 'contact'];
+
+export default function Navbar() {
+  const { t, theme, toggleLang, toggleTheme } = useApp();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef(null);
+  const active = useScrollSpy(NAV_IDS);
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', open);
+    return () => document.body.classList.remove('nav-open');
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > 860) setOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const links = [
+    { id: 'about', label: t.nav.about },
+    { id: 'skills', label: t.nav.skills },
+    { id: 'services', label: t.nav.services },
+    { id: 'projects', label: t.nav.projects },
+    { id: 'contact', label: t.nav.contact },
+  ];
+
+  return (
+    <>
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
+
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="header-inner wrap">
+          <a className="brand" href="#home" aria-label={t.ui.homeAria}>
+            <span className="brand-name">{t.brand.name}</span>
+            <span className="brand-meta" aria-hidden="true">{t.brand.meta}</span>
+          </a>
+
+          <nav
+            id="site-nav"
+            className={`site-nav${open ? ' is-open' : ''}`}
+            aria-label={t.nav.aria}
+          >
+            {links.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className="nav-link"
+                aria-current={active === link.id ? 'true' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="header-actions">
+            <button
+              className="icon-btn lang-btn"
+              type="button"
+              onClick={toggleLang}
+              aria-label={t.ui.langAria}
+            >
+              <span aria-hidden="true">{t.ui.langButton}</span>
+            </button>
+
+            <button
+              className="icon-btn theme-btn"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? t.ui.themeToLight : t.ui.themeToDark}
+            >
+              {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+            </button>
+
+            <button
+              ref={menuButtonRef}
+              className="menu-btn"
+              type="button"
+              aria-label={open ? t.ui.menuClose : t.ui.menuOpen}
+              aria-expanded={open}
+              aria-controls="site-nav"
+              onClick={() => setOpen((current) => !current)}
+            >
+              <span className="menu-line" />
+              <span className="menu-line" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        className={`nav-backdrop${open ? ' is-visible' : ''}`}
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+      />
+    </>
+  );
+}

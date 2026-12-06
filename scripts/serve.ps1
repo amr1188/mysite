@@ -1,10 +1,9 @@
 <#
 .SYNOPSIS
-  Serves the site locally over HTTP on http://localhost:8080.
+  Serves the built Vite app (dist/) over HTTP on http://localhost:8080.
 .EXAMPLE
+  npm run build
   powershell -ExecutionPolicy Bypass -File scripts\serve.ps1
-.EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\serve.ps1 -Port 3000 -Open
 #>
 [CmdletBinding()]
 param(
@@ -12,6 +11,8 @@ param(
   [switch]$Open,
   [string]$Root = ''
 )
+
+$ErrorActionPreference = 'Stop'
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
   $scriptDir = $PSScriptRoot
@@ -21,7 +22,12 @@ if ([string]::IsNullOrWhiteSpace($Root)) {
   $Root = Split-Path -Parent $scriptDir
 }
 
-$ErrorActionPreference = 'Stop'
+$siteRoot = Join-Path $Root 'dist'
+if (-not (Test-Path -LiteralPath (Join-Path $siteRoot 'index.html'))) {
+  Write-Host 'dist/index.html was not found. Run "npm run build" first.' -ForegroundColor Red
+  exit 1
+}
+
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")
 
@@ -33,13 +39,14 @@ try {
 }
 
 $url = "http://localhost:$Port/"
-Write-Host "Serving $Root" -ForegroundColor Cyan
+Write-Host "Serving $siteRoot" -ForegroundColor Cyan
 Write-Host "Local: $url" -ForegroundColor Green
 Write-Host 'Press Ctrl+C to stop.'
 
 if ($Open) { Start-Process $url }
 
-$rootFull = [System.IO.Path]::GetFullPath($Root)
+$rootFull = [System.IO.Path]::GetFullPath($siteRoot)
+$notFoundPage = Join-Path $rootFull '404.html'
 
 while ($listener.IsListening) {
   try {
@@ -60,6 +67,7 @@ while ($listener.IsListening) {
         '.html'        { 'text/html; charset=utf-8' }
         '.css'         { 'text/css; charset=utf-8' }
         '.js'          { 'application/javascript; charset=utf-8' }
+        '.mjs'         { 'application/javascript; charset=utf-8' }
         '.json'        { 'application/json; charset=utf-8' }
         '.webmanifest' { 'application/manifest+json; charset=utf-8' }
         '.txt'         { 'text/plain; charset=utf-8' }
@@ -69,6 +77,7 @@ while ($listener.IsListening) {
         '.jpg'         { 'image/jpeg' }
         '.jpeg'        { 'image/jpeg' }
         '.gif'         { 'image/gif' }
+        '.webp'        { 'image/webp' }
         '.ico'         { 'image/x-icon' }
         '.woff'        { 'font/woff' }
         '.woff2'       { 'font/woff2' }
@@ -83,9 +92,15 @@ while ($listener.IsListening) {
       $response.OutputStream.Write($bytes, 0, $bytes.Length)
     } else {
       $response.StatusCode = 404
-      $body = [System.Text.Encoding]::UTF8.GetBytes('404 Not Found')
-      $response.ContentType = 'text/plain; charset=utf-8'
-      $response.OutputStream.Write($body, 0, $body.Length)
+      if (Test-Path -LiteralPath $notFoundPage) {
+        $bytes = [System.IO.File]::ReadAllBytes($notFoundPage)
+        $response.ContentType = 'text/html; charset=utf-8'
+        $response.OutputStream.Write($bytes, 0, $bytes.Length)
+      } else {
+        $body = [System.Text.Encoding]::UTF8.GetBytes('404 Not Found')
+        $response.ContentType = 'text/plain; charset=utf-8'
+        $response.OutputStream.Write($body, 0, $body.Length)
+      }
     }
 
     $response.OutputStream.Close()

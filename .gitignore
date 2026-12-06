@@ -1,6 +1,7 @@
 # Build output
 dist/
 build/
+.vite/
 
 # Local tooling
 *.log

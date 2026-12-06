@@ -1,14 +1,12 @@
 <#
 .SYNOPSIS
-  Builds a clean dist folder, then publishes it to the gh-pages branch.
+  Builds the Vite app, then publishes dist/ to the gh-pages branch.
 .DESCRIPTION
-  This is the deployment pipeline for this repository. It deliberately uses
-  plain git plus PowerShell instead of GitHub Actions: the checks run locally,
-  the artifact is assembled from an allow-list, and the push is a normal git
-  push to a Pages branch. No build minutes, no workflow files, no secrets in
-  a third-party runner.
+  The deployment pipeline for this repository, without GitHub Actions:
+  static checks -> npm build -> clean git worktree on gh-pages -> force push.
+  The GitHub Pages branch then serves the compiled React application.
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1 -Message "Update work section"
+  powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1 -Message "Update projects"
 #>
 [CmdletBinding()]
 param(
@@ -20,6 +18,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
+
+if ([string]::IsNullOrWhiteSpace($Message)) {
+  $Message = 'Deploy ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')
+}
 
 function Resolve-Git {
   $command = Get-Command git -ErrorAction SilentlyContinue
@@ -35,32 +37,65 @@ function Resolve-Git {
   throw 'git was not found. Install Git or add it to PATH.'
 }
 
-$git = Resolve-Git
-Write-Host "Using $git" -ForegroundColor DarkGray
+function Resolve-Npm {
+  $command = Get-Command npm -ErrorAction SilentlyContinue
+  if ($command) { return $command.Source }
 
-if ([string]::IsNullOrWhiteSpace($Message)) {
-  $Message = 'Deploy ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')
+  $portableRoot = Join-Path $env:LOCALAPPDATA 'nodejs-portable'
+  if (Test-Path -LiteralPath $portableRoot) {
+    $nodeDirs = Get-ChildItem -Path $portableRoot -Directory -Filter 'node-*' -ErrorAction SilentlyContinue |
+      Sort-Object Name -Descending
+    foreach ($nodeDir in $nodeDirs) {
+      $candidate = Join-Path $nodeDir.FullName 'npm.cmd'
+      if (Test-Path -LiteralPath $candidate) { return $candidate }
+    }
+  }
+
+  foreach ($candidate in @(
+    (Join-Path $env:ProgramFiles 'nodejs\npm.cmd'),
+    (Join-Path ${env:ProgramFiles(x86)} 'nodejs\npm.cmd')
+  )) {
+    if ($candidate -and (Test-Path -LiteralPath $candidate)) { return $candidate }
+  }
+
+  throw 'npm was not found. Install Node.js or run npm install first.'
 }
 
-Write-Host 'Running checks before deploy...' -ForegroundColor Cyan
+$git = Resolve-Git
+$npm = Resolve-Npm
+$npmDir = Split-Path -Parent $npm
+$env:Path = "$npmDir;$env:Path"
+
+Write-Host "Using $git" -ForegroundColor DarkGray
+Write-Host "Using $npm" -ForegroundColor DarkGray
+
+Write-Host 'Running static checks...' -ForegroundColor Cyan
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'check.ps1') -Root $root
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'Checks failed. Nothing was deployed.' -ForegroundColor Red
   exit 1
 }
 
-$dist = Join-Path $root 'dist'
-if (Test-Path -LiteralPath $dist) {
-  Remove-Item -LiteralPath $dist -Recurse -Force
+if (-not (Test-Path -LiteralPath (Join-Path $root 'node_modules'))) {
+  Write-Host 'Installing dependencies with npm ci...' -ForegroundColor Cyan
+  & $npm ci
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host 'npm ci failed.' -ForegroundColor Red
+    exit 1
+  }
 }
-New-Item -ItemType Directory -Path $dist | Out-Null
 
-$files = @(
-  'index.html', 'style.css', 'script.js', 'amr.jpeg', 'favicon.svg',
-  '404.html', 'robots.txt', 'sitemap.xml'
-)
-foreach ($file in $files) {
-  Copy-Item -LiteralPath (Join-Path $root $file) -Destination $dist
+Write-Host 'Building with Vite...' -ForegroundColor Cyan
+& $npm run build
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'The production build failed. Nothing was deployed.' -ForegroundColor Red
+  exit 1
+}
+
+$dist = Join-Path $root 'dist'
+if (-not (Test-Path -LiteralPath (Join-Path $dist 'index.html'))) {
+  Write-Host 'dist/index.html was not produced by the build.' -ForegroundColor Red
+  exit 1
 }
 
 $commit = 'no-git'
@@ -117,5 +152,4 @@ try {
 
 Write-Host ''
 Write-Host "Published to $Branch." -ForegroundColor Green
-Write-Host 'First time only: GitHub > Settings > Pages > Deploy from a branch > gh-pages / (root).'
-Write-Host 'Expected URL: https://amr1188.github.io/mysite/'
+Write-Host 'Live: https://amr1188.github.io/mysite/'
