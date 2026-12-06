@@ -21,6 +21,23 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
+function Resolve-Git {
+  $command = Get-Command git -ErrorAction SilentlyContinue
+  if ($command) { return $command.Source }
+  $candidates = @(
+    (Join-Path $env:LOCALAPPDATA 'MinGit\cmd\git.exe'),
+    (Join-Path $env:ProgramFiles 'Git\cmd\git.exe'),
+    (Join-Path ${env:ProgramFiles(x86)} 'Git\cmd\git.exe')
+  )
+  foreach ($candidate in $candidates) {
+    if ($candidate -and (Test-Path -LiteralPath $candidate)) { return $candidate }
+  }
+  throw 'git was not found. Install Git or add it to PATH.'
+}
+
+$git = Resolve-Git
+Write-Host "Using $git" -ForegroundColor DarkGray
+
 if ([string]::IsNullOrWhiteSpace($Message)) {
   $Message = 'Deploy ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')
 }
@@ -48,7 +65,7 @@ foreach ($file in $files) {
 
 $commit = 'no-git'
 try {
-  $commit = (git rev-parse --short HEAD 2>$null)
+  $commit = (& $git rev-parse --short HEAD 2>$null)
   if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($commit)) { $commit = 'no-git' }
 } catch {
   $commit = 'no-git'
@@ -59,7 +76,7 @@ Set-Content -LiteralPath (Join-Path $dist 'build-info.txt') -Value $buildInfo -E
 
 $remoteUrl = 'https://github.com/amr1188/mysite.git'
 try {
-  $configured = git remote get-url $Remote 2>$null
+  $configured = (& $git remote get-url $Remote 2>$null)
   if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($configured)) {
     $remoteUrl = $configured.Trim()
   }
@@ -67,14 +84,14 @@ try {
   # Fall back to the known repository URL.
 }
 
-$head = git rev-parse --verify HEAD 2>$null
+$head = (& $git rev-parse --verify HEAD 2>$null)
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'This repository has no commits yet. Commit main before deploying.' -ForegroundColor Red
   exit 1
 }
 
 $temp = Join-Path ([System.IO.Path]::GetTempPath()) ('amr-pages-' + [guid]::NewGuid().ToString('N'))
-git worktree add --detach $temp HEAD
+& $git worktree add --detach $temp HEAD
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'Could not create a temporary git worktree.' -ForegroundColor Red
   exit 1
@@ -82,20 +99,20 @@ if ($LASTEXITCODE -ne 0) {
 
 Push-Location $temp
 try {
-  git checkout -q -B $Branch
-  git rm -rfq . 2>$null
+  & $git checkout -q -B $Branch
+  & $git rm -rfq . 2>$null
   Copy-Item -Path (Join-Path $dist '*') -Destination $temp -Recurse -Force
-  git add -A
-  git -c user.name='Amr Abdullah' -c user.email='malnjar128@gmail.com' commit -q -m $Message
+  & $git add -A
+  & $git -c user.name='Amr Abdullah' -c user.email='malnjar128@gmail.com' commit -q -m $Message
   Write-Host "Pushing $Branch to $remoteUrl ..." -ForegroundColor Cyan
-  git push --force origin $Branch
+  & $git push --force origin $Branch
   if ($LASTEXITCODE -ne 0) {
     throw 'git push failed. Check your GitHub credentials.'
   }
 } finally {
   Pop-Location
-  git worktree remove --force $temp 2>$null
-  git branch -D $Branch 2>$null | Out-Null
+  & $git worktree remove --force $temp 2>$null
+  & $git branch -D $Branch 2>$null | Out-Null
 }
 
 Write-Host ''
