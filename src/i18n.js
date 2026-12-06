@@ -8,14 +8,14 @@
 export const translations = {
   ar: {
     meta: {
-      title: 'عمرو عبد الله · مطوّر ويب ومصمّم واجهات',
+      title: 'عمرو عبد الله · مهندس سحابة و DevOps',
       description:
-        'عمرو عبد الله، مطوّر ويب ومصمّم واجهات من اليمن، يدرس تطبيقات الحاسوب في ميسور بالهند. HTML وCSS وJavaScript، وتعلّم React.',
+        'عمرو عبد الله، مهندس سحابة و DevOps من اليمن، معتمد من AWS كـ Solutions Architect و DevOps Engineer. أبني وأؤتمت البنية التحتية السحابية ومسارات CI/CD.',
       ogLocale: 'ar_AR',
     },
     brand: {
       name: 'عمرو عبد الله',
-      meta: 'WEB / UI',
+      meta: 'AWS / DEVOPS',
     },
     nav: {
       about: 'نبذة',
@@ -26,16 +26,16 @@ export const translations = {
       aria: 'التنقل الرئيسي',
     },
     hero: {
-      status: 'متاح للتعاون · ميسور، الهند',
-      titleLine1: 'مطوّر ويب',
-      titleLine2: 'ومصمّم واجهات.',
+      status: 'متاح للتعاون · اليمن',
+      titleLine1: 'مهندس سحابة',
+      titleLine2: 'و DevOps.',
       lead:
-        'من اليمن، أدرس تطبيقات الحاسوب (BCA) في ميسور بالهند. أبني واجهات بـ HTML وCSS وJavaScript، وأتعلّم React، وأهتم بأن تكون الصفحة سريعة ومقروءة وسهلة على الجميع.',
+        'من اليمن، خريج بكالوريوس تطبيقات الحاسوب (BCA) ومهندس سحابة و DevOps معتمد من AWS. أبني وأؤتمت البنية التحتية السحابية، وأدير الحاويات ومسارات الـ CI/CD لتعمل الأنظمة بسرعة وأمان واستقرار.',
       ctaPrimary: 'تصفّح الأعمال',
       ctaSecondary: 'أو راسلني مباشرة',
       socialAria: 'روابط التواصل',
       portraitAlt: 'صورة عمرو عبد الله',
-      portraitCaption: 'MYSORE, IN · 2026',
+      portraitCaption: 'YEMEN · 2026',
       portraitNote: 'صورة شخصية، لا صورة مخزنة.',
     },
     about: {
@@ -213,7 +213,7 @@ export const translations = {
       subjectPrefix: 'رسالة من الموقع من',
     },
     footer: {
-      tagline: 'مطوّر ويب ومصمّم واجهات من اليمن.',
+      tagline: 'مهندس سحابة و DevOps من اليمن.',
       navAria: 'روابط التذييل',
       source: 'الكود المصدري',
       updated: 'آخر تحديث: ديسمبر 2026',
@@ -234,14 +234,14 @@ export const translations = {
 
   en: {
     meta: {
-      title: 'Amr Abdullah · Web Developer & Interface Designer',
+      title: 'Amr Abdullah · Cloud & DevOps Engineer',
       description:
-        'Amr Abdullah, a web developer and interface designer from Yemen, studying Computer Applications in Mysore, India. HTML, CSS, JavaScript, learning React.',
+        'Amr Abdullah, a Cloud & DevOps Engineer from Yemen, AWS-certified as Solutions Architect and DevOps Engineer. I build and automate cloud infrastructure and CI/CD pipelines.',
       ogLocale: 'en_US',
     },
     brand: {
       name: 'Amr Abdullah',
-      meta: 'WEB / UI',
+      meta: 'AWS / DEVOPS',
     },
     nav: {
       about: 'About',
@@ -252,16 +252,16 @@ export const translations = {
       aria: 'Main navigation',
     },
     hero: {
-      status: 'Open to collaborate · Mysore, India',
-      titleLine1: 'Web developer',
-      titleLine2: '& interface designer.',
+      status: 'Available for work · Yemen',
+      titleLine1: 'Cloud &',
+      titleLine2: 'DevOps Engineer.',
       lead:
-        'From Yemen, studying Computer Applications (BCA) in Mysore, India. I build interfaces with HTML, CSS and JavaScript, am learning React, and care that a page stays fast, readable and easy for everyone.',
+        'From Yemen, a BCA graduate and AWS-certified Cloud & DevOps Engineer. I build and automate cloud infrastructure, run containers, and manage CI/CD pipelines so systems stay fast, secure and reliable.',
       ctaPrimary: 'See the work',
       ctaSecondary: 'Or email me directly',
       socialAria: 'Social links',
       portraitAlt: 'Portrait of Amr Abdullah',
-      portraitCaption: 'MYSORE, IN · 2026',
+      portraitCaption: 'YEMEN · 2026',
       portraitNote: 'A real portrait, not a stock photo.',
     },
     about: {
@@ -439,7 +439,7 @@ export const translations = {
       subjectPrefix: 'Website message from',
     },
     footer: {
-      tagline: 'Web developer and interface designer from Yemen.',
+      tagline: 'Cloud & DevOps Engineer from Yemen.',
       navAria: 'Footer links',
       source: 'Source code',
       updated: 'Last updated: December 2026',
