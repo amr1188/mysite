@@ -1019,6 +1019,12 @@ html[lang="en"] .field label {
   box-shadow: 0 1px 0 0 var(--accent);
 }
 
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .field textarea {
   resize: vertical;
   min-height: 9rem;
