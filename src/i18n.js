@@ -147,24 +147,24 @@ export const translations = {
       lead: 'أربعة أشياء أُتقنها الآن فعلًا، وليس قائمة طويلة من الوعود.',
       items: [
         {
-          title: 'تطوير الواجهات',
+          title: 'هندسة وإدارة البنية السحابية (AWS Cloud Architecture)',
           description:
-            'أحوّل التصميم إلى HTML وCSS وJavaScript نظيف، يعمل على الهاتف وسطح المكتب دون مكتبات ثقيلة.',
+            'تصميم وبناء بيئات سحابية آمنة، عالية التوافر، وقابلة للتوسع على AWS (EC2, VPC, S3, IAM, RDS) مع ضبط الأداء والتكلفة.',
         },
         {
-          title: 'تصميم الواجهات وتجربة المستخدم',
+          title: 'أتمتة النشر والتكامل المستمر (CI/CD Pipelines)',
           description:
-            'أرتّب المحتوى وأبني التسلسل البصري، وأصمّم واجهات تُقرأ بسهولة وتُستخدم دون شرح.',
+            'بناء مسارات بناء واختبار ونشر تلقائية باستخدام GitHub Actions و Jenkins لتسريع الإطلاق وتقليل الأخطاء البشرية.',
         },
         {
-          title: 'الأداء والإتاحة',
+          title: 'الحاويات وإدارتها (Containers & Orchestration)',
           description:
-            'تقليل الطلبات الخارجية، ضغط الصور، تباين كافٍ، وتنقّل كامل بلوحة المفاتيح.',
+            'تحزيم التطبيقات في حاويات Docker وإدارتها وتشغيلها بكفاءة واستقرار عبر Kubernetes لتعمل بنفس السلاسة في كل بيئة.',
         },
         {
-          title: 'صيانة وتحسين',
+          title: 'إدارة خوادم لينكس والأتمتة (Linux & Infrastructure Automation)',
           description:
-            'إصلاح أخطاء الصفحات القائمة، تحديث المحتوى، وتحسين تجربة موقع قائم بدل إعادة بنائه من الصفر.',
+            'إدارة وتأمين خوادم Linux، وأتمتة تهيئة الأنظمة والمراقبة باستخدام Ansible و Bash و Python و CloudWatch.',
         },
       ],
     },
@@ -402,24 +402,24 @@ export const translations = {
       lead: 'Four things I can genuinely do today, not a long list of promises.',
       items: [
         {
-          title: 'Front-end development',
+          title: 'AWS cloud architecture',
           description:
-            'I turn a design into clean HTML, CSS and JavaScript that works on phone and desktop without heavy libraries.',
+            'Design and build secure, highly available, scalable cloud environments on AWS (EC2, VPC, S3, IAM, RDS), tuned for performance and cost.',
         },
         {
-          title: 'Interface and UX design',
+          title: 'CI/CD pipelines',
           description:
-            'I structure content and build visual hierarchy, designing interfaces that read easily and need no explanation.',
+            'Build automated build, test and deployment pipelines with GitHub Actions and Jenkins to ship faster and reduce human error.',
         },
         {
-          title: 'Performance and accessibility',
+          title: 'Containers & orchestration',
           description:
-            'Fewer external requests, compressed images, sufficient contrast, and full keyboard navigation.',
+            'Package applications in Docker containers and run them efficiently and reliably on Kubernetes, so they behave the same in every environment.',
         },
         {
-          title: 'Maintenance and improvement',
+          title: 'Linux & infrastructure automation',
           description:
-            'Fixing issues on existing pages, updating content, and improving a live site instead of rebuilding from scratch.',
+            'Administer and secure Linux servers, and automate provisioning and monitoring with Ansible, Bash, Python and CloudWatch.',
         },
       ],
     },
