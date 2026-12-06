@@ -26,7 +26,6 @@ export default function ScrollSection({ id, className = '', children, ariaLabell
 
   const rotateX = useTransform(smoothProgress, [0, 1], [6, 0]);
   const y = useTransform(smoothProgress, [0, 1], [56, 0]);
-  const opacity = useTransform(smoothProgress, [0, 0.55, 1], [0.45, 1, 1]);
 
   const animated = !reduceMotion && isDesktop;
 
@@ -44,7 +43,6 @@ export default function ScrollSection({ id, className = '', children, ariaLabell
             ? {
                 rotateX,
                 y,
-                opacity,
                 transformPerspective: 1400,
                 transformOrigin: 'top center',
               }

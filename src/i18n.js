@@ -215,8 +215,8 @@ export const translations = {
       phoneLabel: 'الهاتف',
       locationLabel: 'الموقع',
       hoursLabel: 'أوقات الرد',
-      location: 'ميسور، الهند',
-      hours: 'الأحد إلى الخميس، 9 ص – 5 م بتوقيت الهند',
+      location: 'اليمن',
+      hours: 'الأحد إلى الخميس، 9 ص – 5 م بتوقيت اليمن (GMT+3)',
       note: 'النموذج يفتح تطبيق البريد على جهازك؛ لا يُرسل شيئًا إلى خادم.',
       form: {
         name: 'الاسم',
@@ -463,8 +463,8 @@ export const translations = {
       phoneLabel: 'Phone',
       locationLabel: 'Location',
       hoursLabel: 'Reply hours',
-      location: 'Mysore, India',
-      hours: 'Sunday to Thursday, 9 am – 5 pm IST',
+      location: 'Yemen',
+      hours: 'Sunday to Thursday, 9 am – 5 pm Yemen time (GMT+3)',
       note: 'The form opens your email app; it does not send anything to a server.',
       form: {
         name: 'Name',

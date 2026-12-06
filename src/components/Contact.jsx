@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { site } from '../data/site';
 import ScrollSection from './ScrollSection';
 import SectionHead from './SectionHead';
+import SocialLinks from './SocialLinks';
 import { ArrowIcon } from './Icons';
 
 const EMPTY_FORM = { name: '', email: '', message: '' };
@@ -110,6 +111,7 @@ export default function Contact() {
               </div>
             </dl>
             <p className="contact-note">{t.contact.note}</p>
+            <SocialLinks ariaLabel={t.ui.socialAria} />
           </div>
 
           <form

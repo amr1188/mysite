@@ -1,5 +1,6 @@
 import { useApp } from '../context/AppContext';
 import { site } from '../data/site';
+import SocialLinks from './SocialLinks';
 
 export default function Footer() {
   const { t } = useApp();
@@ -19,6 +20,7 @@ export default function Footer() {
         <div className="footer-brand">
           <p className="footer-name">{t.brand.name}</p>
           <p className="muted">{t.footer.tagline}</p>
+          <SocialLinks ariaLabel={t.ui.socialAria} />
         </div>
 
         <nav className="footer-nav" aria-label={t.footer.navAria}>
