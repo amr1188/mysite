@@ -1,0 +1,19 @@
+#!/bin/sh
+# Pre-push gate. Runs the same static checks as scripts/check.ps1.
+# If PowerShell is unavailable, the push continues but prints a warning.
+
+HOOK_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+CHECK="$HOOK_DIR/../scripts/check.ps1"
+
+if command -v powershell >/dev/null 2>&1; then
+  powershell -NoProfile -ExecutionPolicy Bypass -File "$CHECK"
+  exit $?
+fi
+
+if command -v pwsh >/dev/null 2>&1; then
+  pwsh -NoProfile -File "$CHECK"
+  exit $?
+fi
+
+echo "pre-push: PowerShell not found; skipping static checks." >&2
+exit 0

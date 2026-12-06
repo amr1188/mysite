@@ -1,0 +1,17 @@
+# Build output
+dist/
+build/
+
+# Local tooling
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Future Node tooling
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
