@@ -4,6 +4,7 @@ import { useScrollSpy } from '../hooks/useScrollSpy';
 import { MoonIcon, SunIcon } from './Icons';
 
 const NAV_IDS = ['about', 'skills', 'timeline', 'services', 'projects', 'contact'];
+const DESKTOP_BREAKPOINT = 980;
 
 export default function Navbar() {
   const { t, theme, toggleLang, toggleTheme } = useApp();
@@ -58,7 +59,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 860) setOpen(false);
+      if (window.innerWidth > DESKTOP_BREAKPOINT) setOpen(false);
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
@@ -67,6 +68,7 @@ export default function Navbar() {
   const links = [
     { id: 'about', label: t.nav.about },
     { id: 'skills', label: t.nav.skills },
+    { id: 'timeline', label: t.timeline.label },
     { id: 'services', label: t.nav.services },
     { id: 'projects', label: t.nav.projects },
     { id: 'contact', label: t.nav.contact },
@@ -74,49 +76,51 @@ export default function Navbar() {
 
   return (
     <>
-      <div
-        className="scroll-progress"
-        style={{ transform: `scaleX(${progress})` }}
-        aria-hidden="true"
-      />
-
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="header-inner wrap">
-          <a className="brand" href="#home" aria-label={t.ui.homeAria}>
-            <span className="brand-name">{t.brand.name}</span>
-            <span className="brand-meta" aria-hidden="true">{t.brand.meta}</span>
+      <header className={`rs-nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+        <div className="rs-nav__inner rs-wrap">
+          <a className="rs-nav__brand" href="#home" aria-label={t.ui.homeAria}>
+            <span className="rs-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <path d="M8 24 16 8l8 16M11 18h10" />
+              </svg>
+            </span>
+            <span className="rs-brand-text">
+              <span className="rs-brand-name">{t.brand.name}</span>
+              <span className="rs-brand-meta">{t.brand.meta}</span>
+            </span>
           </a>
 
           <nav
             id="site-nav"
-            className={`site-nav${open ? ' is-open' : ''}`}
+            className={`rs-nav__links${open ? ' is-open' : ''}`}
             aria-label={t.nav.aria}
           >
-            {links.map((link) => (
+            {links.map((link, index) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className="nav-link"
+                className="rs-nav__link"
                 aria-current={active === link.id ? 'true' : undefined}
                 onClick={() => setOpen(false)}
               >
-                {link.label}
+                <span className="rs-nav__index">{String(index + 1).padStart(2, '0')}</span>
+                <span>{link.label}</span>
               </a>
             ))}
           </nav>
 
-          <div className="header-actions">
+          <div className="rs-nav__actions">
             <button
-              className="icon-btn lang-btn"
+              className="rs-nav__pill"
               type="button"
               onClick={toggleLang}
               aria-label={t.ui.langAria}
             >
-              <span aria-hidden="true">{t.ui.langButton}</span>
+              {t.ui.langButton}
             </button>
 
             <button
-              className="icon-btn theme-btn"
+              className="rs-nav__icon"
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.ui.themeToLight : t.ui.themeToDark}
@@ -126,22 +130,28 @@ export default function Navbar() {
 
             <button
               ref={menuButtonRef}
-              className="menu-btn"
+              className="rs-nav__burger"
               type="button"
               aria-label={open ? t.ui.menuClose : t.ui.menuOpen}
               aria-expanded={open}
               aria-controls="site-nav"
               onClick={() => setOpen((current) => !current)}
             >
-              <span className="menu-line" />
-              <span className="menu-line" />
+              <span />
+              <span />
             </button>
           </div>
         </div>
+
+        <div
+          className="rs-nav__progress"
+          style={{ transform: `scaleX(${progress})` }}
+          aria-hidden="true"
+        />
       </header>
 
       <div
-        className={`nav-backdrop${open ? ' is-visible' : ''}`}
+        className={`rs-nav__backdrop${open ? ' is-visible' : ''}`}
         aria-hidden="true"
         onClick={() => setOpen(false)}
       />

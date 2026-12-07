@@ -37,6 +37,8 @@ export const translations = {
       portraitAlt: 'صورة عمرو عبد الله',
       portraitCaption: 'YEMEN · 2026',
       portraitNote: 'صورة شخصية، لا صورة مخزنة.',
+      certBadge: 'معتمد من AWS ×2',
+      scrollHint: 'مرّر للاستكشاف',
     },
     about: {
       index: '01',
@@ -285,6 +287,8 @@ export const translations = {
       portraitAlt: 'Portrait of Amr Abdullah',
       portraitCaption: 'YEMEN · 2026',
       portraitNote: 'A real portrait, not a stock photo.',
+      certBadge: 'AWS Certified ×2',
+      scrollHint: 'Scroll to explore',
     },
     about: {
       index: '01',

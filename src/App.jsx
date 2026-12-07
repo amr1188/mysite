@@ -2,6 +2,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import SectionRail from './components/SectionRail';
 import Hero from './components/Hero';
+import Marquee from './components/Marquee';
 import About from './components/About';
 import Skills from './components/Skills';
 import Timeline from './components/Timeline';
@@ -11,6 +12,19 @@ import QuoteBand from './components/QuoteBand';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ToTop from './components/ToTop';
+
+const TECH_WORDS = [
+  'AWS',
+  'Docker',
+  'Kubernetes',
+  'CI/CD',
+  'Linux',
+  'Ansible',
+  'Python',
+  'FastAPI',
+  'React',
+  'Git',
+];
 
 function Site() {
   const { t } = useApp();
@@ -26,6 +40,7 @@ function Site() {
 
       <main id="main">
         <Hero />
+        <Marquee items={TECH_WORDS} />
         <About />
         <Skills />
         <Timeline />
