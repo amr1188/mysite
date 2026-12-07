@@ -1,5 +1,6 @@
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
+import SectionRail from './components/SectionRail';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -21,6 +22,7 @@ function Site() {
       </a>
 
       <Navbar />
+      <SectionRail />
 
       <main id="main">
         <Hero />

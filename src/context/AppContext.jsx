@@ -26,7 +26,7 @@ function updateMeta(selector, content) {
 
 export function AppProvider({ children }) {
   const [lang, setLang] = useState(() => (readStored('lang', 'ar') === 'en' ? 'en' : 'ar'));
-  const [theme, setTheme] = useState(() => (readStored('theme', 'light') === 'dark' ? 'dark' : 'light'));
+  const [theme, setTheme] = useState(() => (readStored('theme', 'dark') === 'light' ? 'light' : 'dark'));
   const t = translations[lang];
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function AppProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     writeStored('theme', theme);
-    updateMeta('meta[name="theme-color"]', theme === 'dark' ? '#15120e' : '#f6f1e7');
+    updateMeta('meta[name="theme-color"]', theme === 'dark' ? '#070b0e' : '#f2f0e8');
   }, [theme]);
 
   const value = useMemo(

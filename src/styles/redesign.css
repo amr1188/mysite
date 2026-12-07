@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Redesign foundation — Signal Infrastructure
+   Dark-first, one signal accent, oversized type, real WebGL depth.
+   The legacy stylesheet remains for sections that have not been migrated yet.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --rs-bg: #070b0e;
+  --rs-bg-2: #0a1014;
+  --rs-surface: #0e161b;
+  --rs-surface-2: #121d23;
+  --rs-ink: #eef6f1;
+  --rs-ink-2: #c6d5cd;
+  --rs-muted: #8a9c94;
+  --rs-line: #1b2a30;
+  --rs-line-strong: #2b3f46;
+  --rs-accent: #c8ff4d;
+  --rs-accent-ink: #0a0e08;
+  --rs-accent-2: #57e6c4;
+  --rs-danger: #ff7a6b;
+  --rs-hover: rgba(238, 246, 241, 0.05);
+
+  --rs-font-display: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --rs-font-body: 'IBM Plex Sans Arabic', 'Alexandria', system-ui, sans-serif;
+  --rs-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --rs-radius-card: 4px;
+  --rs-radius-control: 6px;
+  --rs-radius-pill: 999px;
+  --rs-wrap: 1180px;
+  --rs-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --rs-header-h: 4.5rem;
+  --rs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --rs-shadow: 0 40px 90px -55px rgba(0, 0, 0, 0.9);
+  --rs-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23c8ff4d' stroke-opacity='.28' stroke-width='1'/%3E%3C/svg%3E");
+
+  /* Map the legacy token names onto the new palette while the rewrite lands. */
+  --paper: var(--rs-bg);
+  --paper-2: var(--rs-bg-2);
+  --surface: var(--rs-surface);
+  --ink: var(--rs-ink);
+  --ink-2: var(--rs-ink-2);
+  --muted: var(--rs-muted);
+  --line: var(--rs-line);
+  --line-strong: var(--rs-line-strong);
+  --accent: var(--rs-accent);
+  --accent-soft: rgba(200, 255, 77, 0.16);
+  --on-accent: var(--rs-accent-ink);
+  --danger: var(--rs-danger);
+  --hover: var(--rs-hover);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --rs-bg: #f2f0e8;
+  --rs-bg-2: #eae7dc;
+  --rs-surface: #fbf9f3;
+  --rs-surface-2: #f6f3ea;
+  --rs-ink: #101512;
+  --rs-ink-2: #39443d;
+  --rs-muted: #5f6c65;
+  --rs-line: #d6d2c5;
+  --rs-line-strong: #b8b4a6;
+  --rs-accent: #0b7a57;
+  --rs-accent-ink: #f4fbf6;
+  --rs-accent-2: #0e7490;
+  --rs-danger: #b3261e;
+  --rs-hover: rgba(16, 21, 18, 0.05);
+  --rs-shadow: 0 40px 90px -60px rgba(30, 35, 30, 0.35);
+  --rs-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%230b7a57' stroke-opacity='.3' stroke-width='1'/%3E%3C/svg%3E");
+
+  --paper: var(--rs-bg);
+  --paper-2: var(--rs-bg-2);
+  --surface: var(--rs-surface);
+  --ink: var(--rs-ink);
+  --ink-2: var(--rs-ink-2);
+  --muted: var(--rs-muted);
+  --line: var(--rs-line);
+  --line-strong: var(--rs-line-strong);
+  --accent: var(--rs-accent);
+  --accent-soft: rgba(11, 122, 87, 0.14);
+  --on-accent: var(--rs-accent-ink);
+  --danger: var(--rs-danger);
+  --hover: var(--rs-hover);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--rs-bg);
+  color: var(--rs-ink);
+  font-family: var(--rs-font-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--rs-font-display);
+}
+
+::selection {
+  background: var(--rs-accent);
+  color: var(--rs-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rs-accent);
+  outline-offset: 3px;
+}
+
+/* Shared layout ---------------------------------------------------------- */
+
+.rs-wrap {
+  width: min(calc(100% - (var(--rs-gutter) * 2)), var(--rs-wrap));
+  margin-inline: auto;
+}
+
+.rs-mono {
+  font-family: var(--rs-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--rs-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rs-muted);
+}
+
+.rs-kicker::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--rs-accent);
+}
+
+.rs-section {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 9rem);
+  border-block-end: 1px solid var(--rs-line);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.rs-section--alt {
+  background: var(--rs-bg-2);
+}
+
+.rs-section__scene {
+  width: 100%;
+}
+
+.rs-rule {
+  height: 1px;
+  background: var(--rs-line);
+  border: 0;
+}
+
+/* Hero 3D scene ---------------------------------------------------------- */
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rs-bg);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.scene3d,
+.scene3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-static {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene-static::before {
+  content: '';
+  position: absolute;
+  inset: -25% -15% 0;
+  background-image: var(--rs-grid);
+  background-size: 64px 64px;
+  transform: perspective(620px) rotateX(62deg);
+  transform-origin: center top;
+  opacity: 0.55;
+}
+
+/* Section rail ----------------------------------------------------------- */
+
+.section-rail {
+  position: fixed;
+  inset-inline-start: 1.35rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.section-rail a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--rs-muted);
+}
+
+.section-rail .rail-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid var(--rs-line-strong);
+  border-radius: 50%;
+  transition: background-color 180ms var(--rs-ease), border-color 180ms var(--rs-ease);
+}
+
+.section-rail .rail-label {
+  font-family: var(--rs-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateX(-0.3rem);
+  transition: opacity 180ms var(--rs-ease), transform 180ms var(--rs-ease);
+  white-space: nowrap;
+}
+
+.section-rail a:hover .rail-label,
+.section-rail a:focus-visible .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+.section-rail a[aria-current="true"] {
+  color: var(--rs-ink);
+}
+
+.section-rail a[aria-current="true"] .rail-dot {
+  background: var(--rs-accent);
+  border-color: var(--rs-accent);
+}
+
+.section-rail a[aria-current="true"] .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1279px) {
+  .section-rail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-static::before {
+    transform: none;
+    inset: 0;
+  }
+}

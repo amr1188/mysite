@@ -1,25 +1,55 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { Component, lazy, Suspense, useRef } from 'react';
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { site } from '../data/site';
 import { ArrowIcon } from './Icons';
 
+const Scene3D = lazy(() => import('./Scene3D'));
 const EASE = [0.22, 0.61, 0.36, 1];
 
+class SceneBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 export default function Hero() {
-  const { t } = useApp();
+  const { t, theme } = useApp();
   const reduceMotion = useReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 861px)');
   const heroRef = useRef(null);
+  const inView = useInView(heroRef, { margin: '200px', amount: 0.01 });
 
   const { scrollY } = useScroll();
   const smoothScroll = useSpring(scrollY, { stiffness: 100, damping: 30, mass: 0.3 });
   const portraitY = useTransform(smoothScroll, [0, 700], [0, 80]);
   const parallax = !reduceMotion && isDesktop;
+  const showScene = !reduceMotion && isDesktop;
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title" ref={heroRef}>
+      <div className="hero-scene">
+        {showScene ? (
+          <SceneBoundary fallback={<div className="scene-static" />}>
+            <Suspense fallback={<div className="scene-static" />}>
+              <Scene3D active={inView} theme={theme} />
+            </Suspense>
+          </SceneBoundary>
+        ) : (
+          <div className="scene-static" />
+        )}
+      </div>
+
       <div className="wrap hero-grid">
         <motion.div
           className="hero-copy"

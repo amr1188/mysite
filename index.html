@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
   <meta id="meta-description" name="description"
         content="عمرو عبد الله، مهندس سحابة و DevOps من اليمن، معتمد من AWS كـ Solutions Architect و DevOps Engineer. أبني وأؤتمت البنية التحتية السحابية ومسارات CI/CD.">
   <meta name="author" content="عمرو عبد الله">
-  <meta id="theme-color" name="theme-color" content="#f6f1e7">
+  <meta id="theme-color" name="theme-color" content="#070b0e">
 
   <meta property="og:type" content="website">
   <meta id="og-title" property="og:title" content="عمرو عبد الله · مهندس سحابة و DevOps">
@@ -30,7 +30,7 @@
     (function () {
       try {
         var savedTheme = localStorage.getItem('theme');
-        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'dark');
         var savedLang = localStorage.getItem('lang');
         if (savedLang === 'en' || savedLang === 'ar') {
           document.documentElement.lang = savedLang;
@@ -67,9 +67,9 @@
 <body>
   <div id="root"></div>
   <noscript>
-    <div style="max-width: 42rem; margin: 4rem auto; padding: 1.5rem; font-family: sans-serif; line-height: 1.7;">
+    <div style="max-width: 42rem; margin: 4rem auto; padding: 1.5rem; font-family: sans-serif; line-height: 1.7; background: #070b0e; color: #eef6f1;">
       هذا الموقع يحتاج JavaScript. يمكنك مراسلتي مباشرة على
-      <a href="mailto:malnjar128@gmail.com">malnjar128@gmail.com</a>.
+      <a href="mailto:malnjar128@gmail.com" style="color: #c8ff4d;">malnjar128@gmail.com</a>.
     </div>
   </noscript>
   <script type="module" src="/src/main.jsx"></script>

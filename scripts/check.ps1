@@ -36,7 +36,8 @@ Write-Host "Checking React site in $Root" -ForegroundColor Cyan
 $requiredFiles = @(
   'package.json', 'package-lock.json', 'vite.config.js', 'index.html',
   'src\main.jsx', 'src\App.jsx', 'src\i18n.js', 'src\context\AppContext.jsx',
-  'src\data\site.js', 'src\styles\global.css',
+  'src\data\site.js', 'src\styles\global.css', 'src\styles\redesign.css',
+  'src\components\Scene3D.jsx', 'src\components\SectionRail.jsx',
   'public\amr.jpeg', 'public\favicon.svg', 'public\404.html',
   'public\robots.txt', 'public\sitemap.xml',
   'scripts\serve.ps1', 'scripts\deploy.ps1'
@@ -155,17 +156,20 @@ if (Test-Path -LiteralPath $i18nPath) {
 }
 
 # CSS checks.
-$cssPath = Join-Path $Root 'src\styles\global.css'
-if (Test-Path -LiteralPath $cssPath) {
+foreach ($cssRelative in @('src\styles\global.css', 'src\styles\redesign.css')) {
+  $cssPath = Join-Path $Root $cssRelative
+  if (-not (Test-Path -LiteralPath $cssPath)) { continue }
+
   $css = Read-Utf8 $cssPath
+  $cssName = Split-Path -Leaf $cssPath
   $openBraces = ([regex]::Matches($css, '\{')).Count
   $closeBraces = ([regex]::Matches($css, '\}')).Count
   if ($openBraces -ne $closeBraces) {
-    Add-Failure "Unbalanced braces in global.css ($openBraces open, $closeBraces close)"
+    Add-Failure "Unbalanced braces in $cssName ($openBraces open, $closeBraces close)"
   }
   foreach ($pattern in @('backdrop-filter', 'linear-gradient', 'radial-gradient')) {
     if ($css.IndexOf($pattern, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
-      Add-Failure "Blocked decorative CSS pattern: $pattern"
+      Add-Failure "Blocked decorative CSS pattern in ${cssName}: $pattern"
     }
   }
 }
