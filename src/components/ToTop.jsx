@@ -25,7 +25,7 @@ export default function ToTop() {
 
   return (
     <button
-      className={`to-top${visible ? ' is-visible' : ''}`}
+      className={`rs-to-top${visible ? ' is-visible' : ''}`}
       type="button"
       aria-label={t.ui.top}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

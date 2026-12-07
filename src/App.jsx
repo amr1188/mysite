@@ -31,7 +31,7 @@ function Site() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a className="rs-skip" href="#main">
         {t.ui.skip}
       </a>
 

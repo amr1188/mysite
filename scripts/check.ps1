@@ -36,8 +36,9 @@ Write-Host "Checking React site in $Root" -ForegroundColor Cyan
 $requiredFiles = @(
   'package.json', 'package-lock.json', 'vite.config.js', 'index.html',
   'src\main.jsx', 'src\App.jsx', 'src\i18n.js', 'src\context\AppContext.jsx',
-  'src\data\site.js', 'src\styles\global.css', 'src\styles\redesign.css',
+  'src\data\site.js', 'src\styles\redesign.css',
   'src\components\Scene3D.jsx', 'src\components\SectionRail.jsx',
+  'src\components\SectionHeader.jsx', 'src\components\SocialLinks.jsx',
   'public\amr.jpeg', 'public\favicon.svg', 'public\404.html',
   'public\robots.txt', 'public\sitemap.xml',
   'scripts\serve.ps1', 'scripts\deploy.ps1'
@@ -156,7 +157,7 @@ if (Test-Path -LiteralPath $i18nPath) {
 }
 
 # CSS checks.
-foreach ($cssRelative in @('src\styles\global.css', 'src\styles\redesign.css')) {
+foreach ($cssRelative in @('src\styles\redesign.css')) {
   $cssPath = Join-Path $Root $cssRelative
   if (-not (Test-Path -LiteralPath $cssPath)) { continue }
 

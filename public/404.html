@@ -8,11 +8,12 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
     :root {
-      --paper: #f6f1e7;
-      --ink: #1b1815;
-      --muted: #6e665a;
-      --line: #d7ccba;
-      --accent: #b2451f;
+      --paper: #070b0e;
+      --ink: #eef6f1;
+      --muted: #8a9c94;
+      --line: #1b2a30;
+      --accent: #c8ff4d;
+      --accent-ink: #0a0e08;
     }
     * { box-sizing: border-box; }
     body {
@@ -29,24 +30,25 @@
     main { max-width: 38rem; }
     .index {
       color: var(--accent);
+      font-family: ui-monospace, monospace;
       font-size: 0.8rem;
       letter-spacing: 0.08em;
       margin: 0 0 1rem;
     }
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin: 0 0 1rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 1rem; }
     h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
     p { color: var(--muted); margin: 0 0 1rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 2rem; }
     a.button {
       display: inline-block;
       padding: 0.8rem 1.25rem;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--accent);
+      color: var(--accent-ink);
       text-decoration: none;
-      border-radius: 3px;
+      border-radius: 999px;
       font-weight: 600;
     }
-    a.button:hover { background: var(--accent); }
+    a.button:hover { background: var(--ink); color: var(--paper); }
     a.plain { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
     .en { direction: ltr; text-align: left; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
   </style>

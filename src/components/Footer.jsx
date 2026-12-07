@@ -15,15 +15,15 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-grid">
-        <div className="footer-brand">
-          <p className="footer-name">{t.brand.name}</p>
-          <p className="muted">{t.footer.tagline}</p>
-          <SocialLinks ariaLabel={t.ui.socialAria} />
+    <footer className="rs-footer">
+      <div className="rs-wrap rs-footer__inner">
+        <div className="rs-footer__brand">
+          <p className="rs-footer__wordmark">{t.brand.name}</p>
+          <p className="rs-footer__tagline">{t.footer.tagline}</p>
+          <SocialLinks ariaLabel={t.ui.socialAria} className="rs-footer__socials" />
         </div>
 
-        <nav className="footer-nav" aria-label={t.footer.navAria}>
+        <nav className="rs-footer__nav" aria-label={t.footer.navAria}>
           {links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
@@ -34,7 +34,7 @@ export default function Footer() {
           </a>
         </nav>
 
-        <p className="footer-meta mono">
+        <p className="rs-footer__meta">
           <span>© {year}</span>
           <span>{t.footer.updated}</span>
         </p>

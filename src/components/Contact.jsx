@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { site } from '../data/site';
-import ScrollSection from './ScrollSection';
-import SectionHead from './SectionHead';
+import SectionFrame from './SectionFrame';
+import SectionHeader from './SectionHeader';
 import SocialLinks from './SocialLinks';
 import { ArrowIcon } from './Icons';
 
@@ -76,9 +76,9 @@ export default function Contact() {
   });
 
   return (
-    <ScrollSection id="contact" className="section-alt" ariaLabelledby="contact-title">
-      <div className="wrap">
-        <SectionHead
+    <SectionFrame id="contact" className="rs-section--alt" ariaLabelledby="contact-title">
+      <div className="rs-wrap">
+        <SectionHeader
           index={t.contact.index}
           label={t.contact.label}
           title={t.contact.title}
@@ -86,36 +86,40 @@ export default function Contact() {
           id="contact-title"
         />
 
-        <div className="contact-grid">
-          <div className="contact-info">
-            <dl aria-label={t.contact.infoAria}>
-              <div className="contact-row">
-                <dt className="mono">{t.contact.emailLabel}</dt>
+        <div className="rs-contact">
+          <div className="rs-contact__info">
+            <dl className="rs-contact__rows" aria-label={t.contact.infoAria}>
+              <div className="rs-contact__row">
+                <dt className="rs-mono">{t.contact.emailLabel}</dt>
                 <dd>
                   <a href={`mailto:${site.email}`}>{site.email}</a>
                 </dd>
               </div>
-              <div className="contact-row">
-                <dt className="mono">{t.contact.phoneLabel}</dt>
-                <dd className="mono">
+              <div className="rs-contact__row">
+                <dt className="rs-mono">{t.contact.phoneLabel}</dt>
+                <dd className="rs-mono">
                   <a href={`tel:${site.phoneHref}`} dir="ltr">{site.phoneDisplay}</a>
                 </dd>
               </div>
-              <div className="contact-row">
-                <dt className="mono">{t.contact.locationLabel}</dt>
+              <div className="rs-contact__row">
+                <dt className="rs-mono">{t.contact.locationLabel}</dt>
                 <dd>{t.contact.location}</dd>
               </div>
-              <div className="contact-row">
-                <dt className="mono">{t.contact.hoursLabel}</dt>
+              <div className="rs-contact__row">
+                <dt className="rs-mono">{t.contact.hoursLabel}</dt>
                 <dd>{t.contact.hours}</dd>
               </div>
             </dl>
-            <p className="contact-note">{t.contact.note}</p>
-            <SocialLinks ariaLabel={t.ui.socialAria} />
+
+            <p className="rs-contact__note">{t.contact.note}</p>
+
+            <div className="rs-contact__socials">
+              <SocialLinks ariaLabel={t.ui.socialAria} />
+            </div>
           </div>
 
           <form
-            className="contact-form"
+            className="rs-form"
             id="contact-form"
             action={`mailto:${site.email}`}
             method="post"
@@ -123,7 +127,7 @@ export default function Contact() {
             noValidate
             onSubmit={handleSubmit}
           >
-            <div className="field">
+            <div className="rs-field">
               <label htmlFor="name">{t.contact.form.name}</label>
               <input
                 type="text"
@@ -132,10 +136,10 @@ export default function Contact() {
                 required
                 {...fieldProps('name')}
               />
-              <p className="field-error" id="name-error" aria-live="polite">{errors.name || ''}</p>
+              <p className="rs-field__error" id="name-error" aria-live="polite">{errors.name || ''}</p>
             </div>
 
-            <div className="field">
+            <div className="rs-field">
               <label htmlFor="email">{t.contact.form.email}</label>
               <input
                 type="email"
@@ -145,10 +149,10 @@ export default function Contact() {
                 required
                 {...fieldProps('email')}
               />
-              <p className="field-error" id="email-error" aria-live="polite">{errors.email || ''}</p>
+              <p className="rs-field__error" id="email-error" aria-live="polite">{errors.email || ''}</p>
             </div>
 
-            <div className="field">
+            <div className="rs-field">
               <label htmlFor="message">{t.contact.form.message}</label>
               <textarea
                 rows="5"
@@ -156,20 +160,20 @@ export default function Contact() {
                 required
                 {...fieldProps('message')}
               />
-              <p className="field-error" id="message-error" aria-live="polite">{errors.message || ''}</p>
+              <p className="rs-field__error" id="message-error" aria-live="polite">{errors.message || ''}</p>
             </div>
 
-            <button type="submit" className="btn btn-solid form-submit">
+            <button type="submit" className="rs-btn rs-btn--signal rs-form__submit">
               <span>{t.contact.form.submit}</span>
               <ArrowIcon />
             </button>
 
-            <p className="form-status" id="form-status" role="status" aria-live="polite">
+            <p className="rs-form__status" id="form-status" role="status" aria-live="polite">
               {status}
             </p>
           </form>
         </div>
       </div>
-    </ScrollSection>
+    </SectionFrame>
   );
 }
