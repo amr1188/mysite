@@ -56,13 +56,20 @@ export const translations = {
       facts: [
         { label: 'الموقع', value: 'اليمن' },
         { label: 'التعليم', value: 'بكالوريوس تطبيقات الحاسوب (BCA) — خريج' },
-        {
-          label: 'الشهادات',
-          value: 'AWS Solutions Architect – Associate · AWS DevOps Engineer – Professional (DOP-C02)',
-        },
         { label: 'التخصص الأساسي', value: 'AWS · Docker · Kubernetes · CI/CD · Linux' },
         { label: 'اللغات', value: 'العربية، الإنجليزية' },
         { label: 'حالة العمل', value: 'متاح لفرص عمل ومشاريع Cloud & DevOps' },
+      ],
+      certificationsLabel: 'الشهادات المعتمدة',
+      certifications: [
+        {
+          title: 'AWS Certified Solutions Architect – Associate',
+          issuer: 'Amazon Web Services',
+        },
+        {
+          title: 'AWS Certified DevOps Engineer – Professional (DOP-C02)',
+          issuer: 'Amazon Web Services',
+        },
       ],
     },
     skills: {
@@ -306,13 +313,20 @@ export const translations = {
       facts: [
         { label: 'Location', value: 'Yemen' },
         { label: 'Education', value: 'Bachelor of Computer Applications (BCA) — graduate' },
-        {
-          label: 'Certifications',
-          value: 'AWS Solutions Architect – Associate · AWS DevOps Engineer – Professional (DOP-C02)',
-        },
         { label: 'Core focus', value: 'AWS · Docker · Kubernetes · CI/CD · Linux' },
         { label: 'Languages', value: 'Arabic, English' },
         { label: 'Availability', value: 'Open to Cloud & DevOps roles and projects' },
+      ],
+      certificationsLabel: 'Certifications',
+      certifications: [
+        {
+          title: 'AWS Certified Solutions Architect – Associate',
+          issuer: 'Amazon Web Services',
+        },
+        {
+          title: 'AWS Certified DevOps Engineer – Professional (DOP-C02)',
+          issuer: 'Amazon Web Services',
+        },
       ],
     },
     skills: {
