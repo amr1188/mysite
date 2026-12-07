@@ -13,7 +13,7 @@
 - بطاقات بميل ثلاثي الأبعاد عند حركة المؤشر، وأقسام تنفتح من العمق أثناء التمرير.
 - شريط تقنيات متحرك، قضيب تنقل جانبي، وشريط تقدم للقراءة.
 - وضع فاتح "مخطط معماري" كامل (وليس عكسًا آليًا للداكن).
-- كل الحركة تتوقف على الجوال وعند `prefers-reduced-motion`.
+- كل الحركة تتوقف عند `prefers-reduced-motion`؛ أما على الجوال فتتوقف التحولات الثقيلة (WebGL، 3D، tilt، orbit) بينما يبقى الـ reveal الخفيف.
 
 ## التقنيات
 
@@ -148,7 +148,7 @@ powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1 -Message "وصف ا�
 
 ## English summary
 
-A bilingual Cloud & DevOps portfolio built with React 19, Vite 8, Framer Motion, and React Three Fiber. The visual direction is "Signal Infrastructure": a deep dark canvas, a single lime signal colour, oversized Arabic/Latin type, and a real WebGL wireframe terrain whose camera follows scroll. Content sections unwind from depth, cards tilt in 3D, and a side rail plus marquee carry the infrastructure theme. Light mode is a designed blueprint variant. All motion is disabled on mobile and for reduced-motion users. A WebGL chunk is lazy-loaded on desktop only.
+A bilingual Cloud & DevOps portfolio built with React 19, Vite 8, Framer Motion, and React Three Fiber. The visual direction is "Signal Infrastructure": a deep dark canvas, a single lime signal colour, oversized Arabic/Latin type, and a real WebGL wireframe terrain whose camera follows scroll. Content sections unwind from depth, cards tilt in 3D, and a side rail plus marquee carry the infrastructure theme. Light mode is a designed blueprint variant. Heavy 3D/WebGL motion is disabled on mobile and all motion is disabled for reduced-motion users. A WebGL chunk is lazy-loaded on desktop only.
 
 ```bash
 npm install
