@@ -186,6 +186,8 @@ export const translations = {
       note: 'أرفع التجارب الجديدة على GitHub أولًا بأول.',
       noteLink: 'زيارة الملف الشخصي',
       noteHref: 'https://github.com/amr1188',
+      featuredLabel: 'مشروع بارز',
+      viewRepo: 'عرض المستودع',
       items: [
         {
           year: '2026',
@@ -443,6 +445,8 @@ export const translations = {
       note: 'I publish new experiments on GitHub as I go.',
       noteLink: 'Visit my profile',
       noteHref: 'https://github.com/amr1188',
+      featuredLabel: 'Featured project',
+      viewRepo: 'View repository',
       items: [
         {
           year: '2026',

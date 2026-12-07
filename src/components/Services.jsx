@@ -1,14 +1,16 @@
 import { useApp } from '../context/AppContext';
-import ScrollSection from './ScrollSection';
-import SectionHead from './SectionHead';
+import SectionFrame from './SectionFrame';
+import SectionHeader from './SectionHeader';
+import Reveal from './Reveal';
+import { ExternalIcon } from './Icons';
 
 export default function Services() {
   const { t } = useApp();
 
   return (
-    <ScrollSection id="services" className="section-alt" ariaLabelledby="services-title">
-      <div className="wrap">
-        <SectionHead
+    <SectionFrame id="services" className="rs-section--alt" ariaLabelledby="services-title">
+      <div className="rs-wrap">
+        <SectionHeader
           index={t.services.index}
           label={t.services.label}
           title={t.services.title}
@@ -16,20 +18,23 @@ export default function Services() {
           id="services-title"
         />
 
-        <ol className="service-list">
+        <ol className="rs-services">
           {t.services.items.map((service, index) => (
-            <li className="service-row" key={service.title}>
-              <span className="service-number mono" aria-hidden="true">
+            <Reveal as="li" className="rs-service" key={service.title} delay={index * 0.05}>
+              <span className="rs-service__index rs-mono">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <div className="service-body">
+              <div className="rs-service__body">
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
               </div>
-            </li>
+              <span className="rs-service__arrow" aria-hidden="true">
+                <ExternalIcon />
+              </span>
+            </Reveal>
           ))}
         </ol>
       </div>
-    </ScrollSection>
+    </SectionFrame>
   );
 }

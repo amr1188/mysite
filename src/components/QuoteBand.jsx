@@ -4,13 +4,14 @@ export default function QuoteBand() {
   const { t } = useApp();
 
   return (
-    <section className="quote-band" aria-label={t.quote.aria}>
-      <div className="wrap quote-grid">
-        <p className="quote-mark mono" aria-hidden="true">“</p>
+    <section className="rs-quote" aria-label={t.quote.aria}>
+      <div className="rs-wrap rs-quote__inner">
+        <span className="rs-quote__mark" aria-hidden="true">“</span>
         <blockquote>
           <p>{t.quote.text}</p>
           <footer>
-            <span>{t.quote.author}</span> <span className="muted">{t.quote.label}</span>
+            <span>{t.quote.author}</span>
+            <span>{t.quote.label}</span>
           </footer>
         </blockquote>
       </div>
